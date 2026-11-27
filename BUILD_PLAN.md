@@ -34,8 +34,8 @@ Run `node tools/check.mjs` to list missing lessons per module. A module whose `f
 - [x] m09 Production
 - [x] m10 Security
 - [x] m11 Customizing Models
-- [ ] m21 Multimodal & Voice
-- [ ] m12 Whole Systems
+- [x] m21 Multimodal & Voice
+- [x] m12 Whole Systems
 - [ ] Playground + Pipeline Lab
 - [ ] README, live URL checked
 
