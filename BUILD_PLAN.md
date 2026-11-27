@@ -30,8 +30,8 @@ Run `node tools/check.mjs` to list missing lessons per module. A module whose `f
 - [x] m01 m02 m03 m04 m05 m06
 - [x] m07 + m14-m20 LangChain track (29 lessons)
 - [x] m13 Vector Databases in Practice
-- [ ] m08 Evaluation
-- [ ] m09 Production
+- [x] m08 Evaluation
+- [x] m09 Production
 - [ ] m10 Security
 - [ ] m11 Customizing Models
 - [ ] m21 Multimodal & Voice
