@@ -1,9 +1,9 @@
 // Validates lesson files: node tools/check.mjs
-import { MODULES } from '../js/course.js';
+import { MODULES, files } from '../js/course.js';
 let bad = 0, total = 0, done = 0;
 for (const m of MODULES) {
   let mod = {};
-  try { mod = (await import(`../js/lessons/${m.id}.js`)).default; } catch (e) { if (e.code !== 'ERR_MODULE_NOT_FOUND') { console.log(m.id, 'LOAD ERROR', e.message); bad++; } }
+  for (const f of files(m)) { try { Object.assign(mod, (await import(`../js/lessons/${f}.js`)).default); } catch (e) { if (e.code !== 'ERR_MODULE_NOT_FOUND') { console.log(f, 'LOAD ERROR', e.message); bad++; } } }
   for (const [id] of m.ls) {
     total++;
     const L = mod[id]; if (!L) continue; done++;
@@ -17,3 +17,4 @@ for (const m of MODULES) {
   }
 }
 console.log(`${done}/${total} lessons written, ${bad} problems`);
+for (const m of MODULES) { let mod={}; for (const f of files(m)) { try { Object.assign(mod,(await import(`../js/lessons/${f}.js`)).default);} catch{} } const miss=m.ls.filter(([id])=>!mod[id]).map(([id])=>id); if (miss.length) console.log('  missing', m.id, miss.join(', ')); }

@@ -41,6 +41,7 @@ main{overflow:auto;min-width:0}
 .side-head{display:flex;justify-content:space-between;align-items:center;padding:0 6px 12px;font:600 15px 'Space Grotesk'}
 .side-head small{font:12px 'IBM Plex Mono';color:var(--muted)}
 .mod{margin-bottom:2px}
+.grp{font:600 10.5px 'IBM Plex Mono';letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:12px 6px 4px}
 .mod-btn{width:100%;display:flex;align-items:center;gap:9px;background:none;border:0;padding:7px 6px;border-radius:7px;text-align:left;font-weight:600;font-size:13.5px}
 .mod-btn:hover{background:var(--chip)}
 .mod-btn .car{color:var(--faint);width:10px;transition:transform .2s}

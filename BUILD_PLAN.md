@@ -5,7 +5,7 @@ Preview locally: `node tools/serve.mjs 5179` → http://localhost:5179
 
 ## Architecture
 - `index.html`, `css/style.css`
-- `js/course.js`: syllabus (12 modules, 61 lessons: id, title, subtitle)
+- `js/course.js`: syllabus (tracks → modules → lessons; see Status)
 - `js/app.js`: router (`#/<lessonId>/<step>`, `#/cheatsheets/<mid>`, `#/playground/<tool>`, `#/lab`), sidebar, lesson player, progress (localStorage), search (Ctrl K), keyboard (← → R Space)
 - `js/scene.js`: SVG diagram engine (nodes persist and animate between steps; flows are animated dots)
 - `js/lessons/mXX.js`: lesson content, `export default { '<lessonId>': {...} }`. A lesson missing here shows a "being written" stub.
@@ -24,20 +24,19 @@ Preview locally: `node tools/serve.mjs 5179` → http://localhost:5179
 ```
 Text supports **bold**, `code`, *italic*.
 
-## Status (tick when a module file is complete)
-- [x] m01 LLM Foundations (5)
-- [x] m02 Prompting (5)
-- [x] m03 Vector Search (5)
-- [x] m04 RAG Core (5)
-- [x] m05 Advanced RAG (6)
-- [x] m06 Agents & Tools (5)
-- [ ] m07 LangChain Ecosystem (8)
-- [ ] m08 Evaluation (5)
-- [ ] m09 Production (5)
-- [ ] m10 Security (4)
-- [ ] m11 Customizing Models (4)
-- [ ] m12 Whole Systems (4)
+## Status
+Syllabus expanded on 27 Nov at the user's request: LangChain is now a track of 8 sub-modules (m07, m14-m20), plus m13 Vector Databases in Practice and m21 Multimodal & Voice. 90 lessons in total.
+Run `node tools/check.mjs` to list missing lessons per module. A module whose `f` lists several files reads lessons from all of them (the original 8 Lang lessons live in m07.js).
+- [x] m01 m02 m03 m04 m05 m06
+- [ ] m07 (add lc-runnables, lc-tools-structured) and m14-m20 files
+- [ ] m13 Vector Databases in Practice
+- [ ] m08 Evaluation
+- [ ] m09 Production
+- [ ] m10 Security
+- [ ] m11 Customizing Models
+- [ ] m21 Multimodal & Voice
+- [ ] m12 Whole Systems
 - [ ] Playground + Pipeline Lab
-- [ ] README, GitHub Pages enabled, live URL checked
+- [ ] README, live URL checked
 
 Commit and push after each module (`git push` uses Git Credential Manager; `gh` login is expired).

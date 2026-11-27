@@ -1,4 +1,4 @@
-import { MODULES, LESSONS, byId } from './course.js';
+import { MODULES, LESSONS, byId, files } from './course.js';
 import { Scene } from './scene.js';
 import { renderPlayground } from './playground.js';
 import { renderLab } from './lab.js';
@@ -17,15 +17,19 @@ const isDone = id => !!store.done[id];
 
 /* ---------- content loading ---------- */
 const cache = {};
-async function loadModule(mid) {
-  if (!(mid in cache)) {
-    try { cache[mid] = (await import(`./lessons/${mid}.js`)).default; } catch (e) { console.warn('content missing', mid, e); cache[mid] = {}; }
+async function loadFile(f) {
+  if (!(f in cache)) {
+    try { cache[f] = (await import(`./lessons/${f}.js`)).default; } catch (e) { console.warn('content missing', f); cache[f] = {}; }
   }
-  return cache[mid];
+  return cache[f];
+}
+async function loadModule(m) {
+  const parts = await Promise.all(files(m).map(loadFile));
+  return Object.assign({}, ...parts);
 }
 async function loadLesson(id) {
   const meta = byId[id]; if (!meta) return null;
-  const mod = await loadModule(meta.m.id);
+  const mod = await loadModule(meta.m);
   return mod[id] ? { ...meta, ...mod[id] } : { ...meta, stub: true };
 }
 
@@ -47,7 +51,8 @@ function renderSide(curId) {
   side.innerHTML = `<div class="side-head">Course <small>${total} lessons</small></div>` +
     MODULES.map((m, i) => {
       const d = m.ls.filter(([id]) => isDone(id)).length;
-      return `<div class="mod ${openMods.has(m.id) ? 'open' : ''}" data-m="${m.id}">
+      const head = m.g !== MODULES[i - 1]?.g ? `<div class="grp">${esc(m.g)}</div>` : '';
+      return head + `<div class="mod ${openMods.has(m.id) ? 'open' : ''}" data-m="${m.id}">
         <button class="mod-btn"><span class="car">›</span><span class="dot" style="background:${m.c}"></span>${String(i + 1).padStart(2, '0')}. ${esc(m.t)}<span class="cnt">${d}/${m.ls.length}</span></button>
         <ul>${m.ls.map(([id, t]) => `<li><a href="#/${id}/1" class="${id === curId ? 'on' : ''}"><span class="ck ${isDone(id) ? 'done' : ''}"></span>${esc(t)}</a></li>`).join('')}</ul></div>`;
     }).join('') +
@@ -206,16 +211,16 @@ function showHome() {
       <p>Every concept, from tokens to RAG to LangGraph agents, is a short animated story: a setup, a problem, a fix, the trade-off, and a recap. Watch the system break, then watch it get fixed.</p>
       <div class="cta"><a class="btn primary" href="#/${nextL.id}/1">${done ? 'Continue' : 'Start learning'}: ${esc(nextL.t)} →</a><a class="btn" href="#/cheatsheets">Cheatsheets</a></div></div>
       <div class="stats"><div><b>${LESSONS.length}</b><small>lessons</small></div><div><b>${done}</b><small>completed</small></div><div><b>${MODULES.length}</b><small>modules</small></div></div></div>
-    <div class="section-title">THE PATH</div>
-    <div class="grid">${MODULES.map((m, i) => `<div class="card mcard"><div class="hd"><span class="num">MODULE ${String(i + 1).padStart(2, '0')}</span><span class="badge" style="border-color:${m.c};color:${m.c}">${m.lv}</span></div>
-      <h3>${esc(m.t)}</h3><p>${esc(m.d)}</p><ol>${m.ls.map(([id, t]) => `<li class="${isDone(id) ? 'done' : ''}"><a href="#/${id}/1">${esc(t)}</a></li>`).join('')}</ol></div>`).join('')}</div></div>`;
+    ${[...new Set(MODULES.map(m => m.g))].map(g => `<div class="section-title">${esc(g.toUpperCase())}</div>
+    <div class="grid">${MODULES.map((m, i) => m.g !== g ? '' : `<div class="card mcard"><div class="hd"><span class="num">MODULE ${String(i + 1).padStart(2, '0')}</span><span class="badge" style="border-color:${m.c};color:${m.c}">${m.lv}</span></div>
+      <h3>${esc(m.t)}</h3><p>${esc(m.d)}</p><ol>${m.ls.map(([id, t]) => `<li class="${isDone(id) ? 'done' : ''}"><a href="#/${id}/1">${esc(t)}</a></li>`).join('')}</ol></div>`).join('')}</div>`).join('')}</div>`;
 }
 
 /* ---------- cheatsheets (built from lesson content) ---------- */
 async function showCheats(mid) {
   curL = null; renderSide(null);
   const m = MODULES.find(x => x.id === mid) || MODULES[0];
-  const content = await loadModule(m.id);
+  const content = await loadModule(m);
   view.innerHTML = `<div class="page"><h1 style="font-size:30px">Cheatsheets</h1><p class="note">One page per module, built from the key ideas in each lesson. Use your browser's print option to save as PDF.</p>
     <div class="chips">${MODULES.map(x => `<a href="#/cheatsheets/${x.id}" class="${x.id === m.id ? 'on' : ''}">${esc(x.t)}</a>`).join('')}</div>
     <div class="card cheat"><h2>${esc(m.t)}</h2><div class="sub">${esc(m.d)}</div><div class="cheat-grid">
