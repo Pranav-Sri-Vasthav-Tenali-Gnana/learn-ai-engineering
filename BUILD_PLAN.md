@@ -29,7 +29,7 @@ Syllabus expanded on 27 Nov at the user's request: LangChain is now a track of 8
 Run `node tools/check.mjs` to list missing lessons per module. A module whose `f` lists several files reads lessons from all of them (the original 8 Lang lessons live in m07.js).
 - [x] m01 m02 m03 m04 m05 m06
 - [ ] m07 (add lc-runnables, lc-tools-structured) and m14-m20 files
-- [ ] m13 Vector Databases in Practice
+- [x] m13 Vector Databases in Practice
 - [ ] m08 Evaluation
 - [ ] m09 Production
 - [ ] m10 Security
