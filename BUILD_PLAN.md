@@ -30,7 +30,7 @@ Text supports **bold**, `code`, *italic*.
 - [x] m03 Vector Search (5)
 - [x] m04 RAG Core (5)
 - [x] m05 Advanced RAG (6)
-- [ ] m06 Agents & Tools (5)
+- [x] m06 Agents & Tools (5)
 - [ ] m07 LangChain Ecosystem (8)
 - [ ] m08 Evaluation (5)
 - [ ] m09 Production (5)
