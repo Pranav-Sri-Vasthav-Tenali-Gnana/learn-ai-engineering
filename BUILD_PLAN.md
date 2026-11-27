@@ -32,8 +32,8 @@ Run `node tools/check.mjs` to list missing lessons per module. A module whose `f
 - [x] m13 Vector Databases in Practice
 - [x] m08 Evaluation
 - [x] m09 Production
-- [ ] m10 Security
-- [ ] m11 Customizing Models
+- [x] m10 Security
+- [x] m11 Customizing Models
 - [ ] m21 Multimodal & Voice
 - [ ] m12 Whole Systems
 - [ ] Playground + Pipeline Lab
