@@ -118,6 +118,29 @@ export const MODULES = [
     ['enterprise-search', 'Design Enterprise Doc Search', 'Hybrid search, permissions, citations and evals at scale.'],
     ['coding-assistant', 'Design a Coding Assistant', 'Code-aware retrieval, tools and an agent loop.'],
     ['research-agent', 'Design a Research Agent', 'LangGraph multi-agent, web tools, LangMem and LangSmith.'] ] },
+  { g: 'Capstone', id: 'm22', t: 'Whole Systems II · Knowledge & Search', c: '#94a3b8', lv: 'Capstone', d: 'Seven more designs where retrieval and documents are the core.', ls: [
+    ['legal-contract-review', 'Design a Contract Review Assistant', 'Clause extraction, risk flags and playbook comparison with citations.'],
+    ['clinical-guidelines-qa', 'Design a Clinical Guidelines Q&A', 'High-stakes RAG: strict grounding, versioned sources, clinician in the loop.'],
+    ['product-search', 'Design Semantic Product Search', 'Hybrid search, filters, query understanding and ranking for e-commerce.'],
+    ['whatsapp-hr-bot', 'Design a Multilingual WhatsApp HR Bot', 'Hindi/English/Telugu answers on policies for frontline staff.'],
+    ['meeting-assistant', 'Design a Meeting Notes Assistant', 'Transcribe, summarise, extract action items and answer questions later.'],
+    ['email-triage', 'Design an Email Triage & Reply Assistant', 'Classify, prioritise and draft replies that humans approve.'],
+    ['news-digest', 'Design a Personalised News Digest', 'Ingest, deduplicate, cluster, summarise and personalise daily.'] ] },
+  { g: 'Capstone', id: 'm23', t: 'Whole Systems III · Agents & Automation', c: '#94a3b8', lv: 'Capstone', d: 'Seven agentic systems that take actions in the real world.', ls: [
+    ['text-to-sql-analyst', 'Design a Text-to-SQL Data Analyst', 'Schema retrieval, safe SQL, verification and charts.'],
+    ['pr-review-bot', 'Design a Pull-Request Review Bot', 'Diff-aware review comments that developers actually want.'],
+    ['it-helpdesk-agent', 'Design an IT Helpdesk Agent', 'Runbooks, ticketing tools and safe automated fixes.'],
+    ['incident-copilot', 'Design an On-call Incident Copilot', 'Correlate alerts, logs and deploys; suggest, never auto-roll-back blindly.'],
+    ['travel-planner', 'Design a Travel Planning Agent', 'Multi-constraint planning with live search tools and booking approval.'],
+    ['sales-research-agent', 'Design a Sales Research & Outreach Agent', 'Account research and draft outreach with human sign-off.'],
+    ['document-processing', 'Design an Invoice & KYC Processing Pipeline', 'Vision extraction, validation, exceptions queue and audit trail.'] ] },
+  { g: 'Capstone', id: 'm24', t: 'Whole Systems IV · Industry Systems', c: '#94a3b8', lv: 'Capstone', d: 'Six domain systems with real constraints: regulation, fairness, scale and voice.', ls: [
+    ['ai-tutor', 'Design an Adaptive AI Tutor', 'Socratic tutoring grounded in a syllabus, with mastery tracking.'],
+    ['earnings-call-analyst', 'Design an Earnings-Call Research Assistant', 'Transcripts and filings into sourced, comparable analyst notes.'],
+    ['insurance-claims', 'Design an Insurance Claims Assistant', 'Document intake, policy matching and adjuster decision support.'],
+    ['recruiting-assistant', 'Design a Fair Recruiting Assistant', 'Resume parsing and job matching with bias controls and human decisions.'],
+    ['content-moderation', 'Design a Content Moderation System', 'Layered classifiers, LLM review, appeals and policy updates at scale.'],
+    ['voice-call-center', 'Design a Voice Call-Center Agent', 'Real-time voice, tools, handoff and compliance for phone support.'] ] },
 ];
 
 export const LESSONS = [];
