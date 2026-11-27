@@ -25,7 +25,7 @@ Preview locally: `node tools/serve.mjs 5179` → http://localhost:5179
 Text supports **bold**, `code`, *italic*.
 
 ## Status (tick when a module file is complete)
-- [ ] m01 LLM Foundations (5)
+- [x] m01 LLM Foundations (5)
 - [ ] m02 Prompting (5)
 - [ ] m03 Vector Search (5)
 - [ ] m04 RAG Core (5) (rag-pipeline done)
