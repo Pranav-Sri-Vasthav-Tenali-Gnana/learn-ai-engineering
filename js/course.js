@@ -47,7 +47,7 @@ export const MODULES = [
     ['agent-memory', 'Agent Memory', 'Short-term, long-term, and what is worth remembering.'],
     ['multi-agent', 'Multi-agent Orchestration', 'Supervisors, specialists and handoffs, and when one agent is enough.'] ] },
 
-  { g: 'LangChain Ecosystem', id: 'm07', t: 'Lang 1 · Ecosystem & LCEL', c: '#a78bfa', lv: 'Intermediate', d: 'The map of the ecosystem, the Runnable interface, and composing chains with LCEL.', ls: [
+  { g: 'LangChain Ecosystem', id: 'm07', f: ['m07', 'm07b'], t: 'Lang 1 · Ecosystem & LCEL', c: '#a78bfa', lv: 'Intermediate', d: 'The map of the ecosystem, the Runnable interface, and composing chains with LCEL.', ls: [
     ['lc-architecture', 'Ecosystem Architecture', 'How core, integrations, LangChain, LangGraph, LangSmith and LangMem fit together.'],
     ['lc-basics', 'LangChain Basics & LCEL', 'Models, prompts, parsers and the pipe that joins them.'],
     ['lc-runnables', 'Runnables in Depth', 'Parallel, passthrough, lambdas, fallbacks, retries and config.'],
