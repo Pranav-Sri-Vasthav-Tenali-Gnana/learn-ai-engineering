@@ -36,7 +36,7 @@ Run `node tools/check.mjs` to list missing lessons per module. A module whose `f
 - [x] m11 Customizing Models
 - [x] m21 Multimodal & Voice
 - [x] m12 Whole Systems
-- [ ] Playground + Pipeline Lab
-- [ ] README, live URL checked
+- [x] Playground + Pipeline Lab
+- [x] README, live URL checked
 
 Commit and push after each module (`git push` uses Git Credential Manager; `gh` login is expired).
