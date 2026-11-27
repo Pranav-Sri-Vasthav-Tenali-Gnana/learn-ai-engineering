@@ -27,7 +27,7 @@ Text supports **bold**, `code`, *italic*.
 ## Status (tick when a module file is complete)
 - [x] m01 LLM Foundations (5)
 - [x] m02 Prompting (5)
-- [ ] m03 Vector Search (5)
+- [x] m03 Vector Search (5)
 - [ ] m04 RAG Core (5) (rag-pipeline done)
 - [ ] m05 Advanced RAG (6)
 - [ ] m06 Agents & Tools (5)
