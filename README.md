@@ -5,7 +5,7 @@ An interactive course on AI engineering: LLM foundations, prompting, vector sear
 **Live site:** https://pranav-sri-vasthav-tenali-gnana.github.io/learn-ai-engineering/
 
 ## What's inside
-- **90 lessons in 22 modules**, grouped into tracks: Foundations · Retrieval & RAG · Agents · LangChain Ecosystem (8 sub-modules) · Quality & Production · Models · Capstone.
+- **110 lessons in 25 modules**, grouped into tracks: Foundations · Retrieval & RAG · Agents · LangChain Ecosystem (8 sub-modules) · Quality & Production · Models · Capstone.
 - Every lesson is a step-by-step story (setup → problem → solution → trade-off → recap) with an animated diagram, live metrics, a "what changed" list, a recap table, a quiz, and often a "Build it" code tab.
 - **Playground:** tokenizer, temperature/top-p sampler, chunking & retrieval simulator.
 - **Pipeline Lab:** assemble a RAG pipeline, see simulated quality/latency/cost and export LangChain code.
