@@ -1,7 +1,7 @@
 // Module 02 · Prompting
 export default {
 'prompt-anatomy': {
-  min: 9,
+  min: 12,
   learn: ['Separate system, user and assistant roles', 'Structure a prompt: role, task, context, constraints, format', 'Fence data off from instructions', 'Phrase instructions positively and give reasons', 'Use prior turns to steer output'],
   met: ['Format followed', 'On-topic', 'Prompt tokens', 'Consistency'],
   nodes: {
@@ -40,9 +40,30 @@ export default {
       c: ['tip', 'Capital letters and "VERY IMPORTANT" are a smell. Clear, reasoned instructions work better.'],
       o: { data: { s: '' }, sys: { t: '…Agents read this on a phone between calls, so write at most 2 plain sentences, then the urgency.' } }, d: ['~ "Don’t ramble" → "max 2 sentences, because…"'] },
     { tag: 'SOLUTION', n: 'Prior turns', h: 'Earlier turns steer later ones',
-      p: ['The model imitates the conversation it sees. If earlier assistant turns are short and formatted, new ones follow suit.', 'Some APIs let you **prefill** the start of the assistant reply (e.g. `{`) to force a format.'],
+      p: ['The model imitates the conversation it sees. If earlier assistant turns are short and formatted, new ones follow suit.', 'Older APIs let you **prefill** the start of the assistant reply (e.g. `{`). Newer Claude models reject prefill, so use structured output (two lessons on) when the format must be exact.'],
       c: ['tip', 'Clean up the history you resend. One rambling answer in the history invites more rambling.'],
       o: { out: { t: 'Summary: Wants invoice copy for March.\nUrgency: low', s: 'good' } }, m: ['+yes', 'yes', '160', '+high'] },
+    { tag: 'CASE', n: 'The numbers', h: 'Case: 120 extra tokens, 10,000 emails a day',
+      p: ['The structured system prompt is about 160 tokens against 40 before: 120 extra input tokens per call. At 10,000 emails a day that is 1.2M extra input tokens, about **$0.12 a day** on a small model priced at $0.10 per million input tokens.', 'What it bought, in this example: before, about 1 output in 8 came back in a shape the dashboard could not parse, which is 1,250 emails a day someone fixed by hand. After, the format holds on nearly every call. The stable system prompt is also the ideal **cache prefix**, so repeat calls read it at about a tenth of the price.'],
+      c: ['key', 'A clear prompt is the cheapest quality fix you will ever buy. Measure the parse rate before and after.'],
+      o: { sys: { l: 'SYSTEM · cached' }, out: { s: 'good', t: '9,990 of 10,000 parsed\n≈ $0.12/day extra input' } },
+      table: [['', 'One-liner', 'Structured'], ['System tokens', '~40', '~160'], ['Extra cost / day', '—', '≈ $0.12'], ['Unparseable / day', '~1,250', '~10']],
+      f: [['sys', 'llm', 'acc2', 'cached'], ['user', 'llm', 'good'], ['llm', 'out', 'good', '10k/day']], m: ['+99.9%', 'yes', '160', '+high'] },
+    { tag: 'TRADE-OFF', n: 'Failure modes', h: 'How good prompts still go wrong',
+      p: ['**Contradictions**: "be brief" in one paragraph, "include every detail" in another. The model picks one, differently each time. **Rule soup**: 40 bullet rules added after 40 incidents; the ones in the middle get dropped. **Literal templates**: you write `Summary: <text>` and sometimes get the angle brackets back.', '**Buried instructions**: a key rule placed above a 30-page document is far from where the model writes; restate it after the document. **Stale rules**: the prompt still mentions a product you retired.'],
+      c: ['warn', 'When a prompt grows by patching incidents, re-read it top to bottom every few months and delete rules that no longer earn their place.'],
+      o: { sys: { l: 'SYSTEM', s: 'bad', t: '…write at most 2 sentences… (38 rules later) …always include every detail the customer mentions…' }, out: { s: 'bad', t: 'Run 1: 2 sentences\nRun 2: 9 sentences, every detail' } },
+      f: [['sys', 'llm', 'bad', 'conflicting'], ['user', 'llm', 'good'], ['llm', 'out', 'bad']], d: ['- Two rules contradict', '- Output flips between them'], m: ['!mixed', 'yes', '!900', '!low'] },
+    { tag: 'TRADE-OFF', n: 'When not to', h: 'When more prompt text is the wrong tool',
+      p: ['Rewording cannot add **facts** the model lacks: if it needs today’s refund policy, retrieve it (RAG, Module 04). It cannot give **guarantees**: if code must parse the output, use structured output and a validator. It cannot stop a determined attacker: injection defence needs permissions and checks outside the prompt.', 'And if you need thousands of labelled behaviours, examples or fine-tuning beat paragraphs of rules.'],
+      c: ['tip', 'Ask: is the model missing **instructions**, **information** or **enforcement**? Only the first is fixed by editing the prompt.'],
+      o: { sys: { s: '', t: 'ROLE support triage · TASK summarise · RULES 2 sentences · FORMAT Summary: …\\nUrgency: …' }, data: { s: 'good', l: 'Refund policy', i: 'db', sub: 'retrieved, not pasted into rules' }, out: { s: 'good', t: 'Summary: Charged twice; eligible for refund under policy 4.2.\nUrgency: high' } },
+      f: [['sys', 'llm', 'acc2', 'rules'], ['data', 'user', 'good', 'retrieved'], ['user', 'llm', 'good'], ['llm', 'out', 'good']], d: ['+ Facts from retrieval, not rules'], m: ['+yes', 'yes', '160', '+high'] },
+    { tag: 'CONCEPT', n: 'Interview angle', h: 'Interview: "How do you write a production prompt?"',
+      p: ['A strong answer, in order: start from the **output contract** your code needs; write role, task, context, constraints and format in the system prompt; fence untrusted input in tags; give reasons instead of shouting; then test on **20–50 real inputs** and keep them as a regression set.', 'Finish with operations: version the prompt, cache the stable prefix, and log which version produced each answer.'],
+      c: ['key', 'Interviewers listen for *evaluation*. "I tried it and it looked good" is the weak answer; "it passed 48 of 50 saved cases" is the strong one.'],
+      o: { data: { s: '', l: 'Eval set', i: 'check', sub: '50 saved emails' }, out: { t: 'Summary: …\nUrgency: …\n48 / 50 saved cases pass' } },
+      f: [['sys', 'llm', 'acc2', 'rules'], ['data', 'user', 'acc2', 'test cases'], ['user', 'llm', 'good'], ['llm', 'out', 'good']], m: ['+yes', 'yes', '160', '+96% pass'] },
     { tag: 'RECAP', n: 'Recap', h: 'Recap: prompt anatomy',
       table: [['Part', 'Put here'], ['System', 'Role, rules, format: stable'], ['User', 'This task + its data'], ['Assistant', 'Prior replies (steer style)'], ['Delimiters', 'Fence untrusted data'], ['Format spec', 'Exact output shape']],
       c: ['tip', 'If a smart human contractor would ask a clarifying question about your prompt, the model is guessing too.'], m: ['+yes', 'yes', '160', '+high'] },
@@ -56,16 +77,17 @@ prompt = ChatPromptTemplate.from_messages([
                "Return exactly:\\nSummary: <text>\\nUrgency: <low|medium|high>"),
     ("user", "<email>\\n{email}\\n</email>"),
 ])
-chain = prompt | ChatAnthropic(model="claude-haiku-5-5", temperature=0)
+chain = prompt | ChatAnthropic(model="claude-haiku-5-5")
 print(chain.invoke({"email": "I was charged twice for order #4411..."}).content)` },
   quiz: [
     ['Where should standing rules and output format usually go?', ['User message', 'System message', 'At the end of the data'], 1, 'The system prompt applies to every turn and is the natural place for stable rules.'],
     ['Which instruction is better?', ['"Don’t write too much"', '"Write at most 2 sentences, agents read on phones"', '"BE BRIEF!!!"'], 1, 'Concrete, positive instructions with a reason work best.'],
+    ['A system prompt says "be brief" and, 30 rules later, "include every detail". What happens?', ['The model merges them perfectly', 'Output flips between the two rules', 'The API rejects the prompt'], 1, 'Contradictory rules force the model to guess which one wins. Resolve the conflict or state the priority.'],
   ],
 },
 
 'few-shot': {
-  min: 9,
+  min: 12,
   learn: ['Explain zero-shot vs few-shot prompting', 'Write examples that cover edge cases', 'Avoid examples that bias the output', 'Retrieve examples dynamically', 'Know when to fine-tune instead'],
   met: ['Examples', 'Accuracy', 'Prompt tokens', 'Edge cases'],
   nodes: {
@@ -106,6 +128,27 @@ print(chain.invoke({"email": "I was charged twice for order #4411..."}).content)
     { tag: 'TRADE-OFF', n: 'When to fine-tune', h: 'When examples aren’t enough',
       p: ['Few-shot costs tokens on every call, and the window limits you to dozens of examples, not thousands.', 'If you have thousands of labelled examples and high volume, **fine-tuning** a small model can be cheaper and more accurate (Module 11).'],
       c: ['key', 'Prompt → few-shot → dynamic few-shot → fine-tune. Move right only when the previous step plateaus.'], m: ['5 (dynamic)', '96%', '260', 'strong'] },
+    { tag: 'CASE', n: 'The numbers', h: 'Case: 5 examples at 50,000 tickets a day',
+      p: ['Each example is about 40 tokens, so 5 examples add ~200 input tokens per call. At 50,000 tickets a day that is **10M extra input tokens**: about $1 a day on a small model at $0.10 per million, or $20 a day on a mid-size model at $2.', 'Accuracy went 78% → 96%. On 50,000 tickets that is **9,000 fewer mislabelled tickets a day**: outages that would have waited in the wrong queue, engineers who would have been paged for a how-to question.'],
+      c: ['tip', 'Fixed examples belong in the cached prefix. Dynamic ones change per request, so put them **after** the stable instructions to keep the prefix cacheable.'],
+      o: { bank: { sub: '500 tickets · embedded once' }, out: { t: '+200 tokens/call · 10M/day\n9,000 fewer wrong labels/day' } },
+      table: [['', 'Zero-shot', '5 dynamic examples'], ['Accuracy', '78%', '96%'], ['Wrong labels / day', '11,000', '2,000'], ['Extra input / day', '0', '10M tokens']],
+      m: ['5 (dynamic)', '+96%', '!260', 'strong'] },
+    { tag: 'TRADE-OFF', n: 'Failure modes', h: 'Ways examples quietly hurt',
+      p: ['**Copying**: the model reuses an example’s wording or details in its answer. **Recency bias**: the last example’s label gets picked more often. **Near-duplicates**: dynamic retrieval returns five versions of the same ticket, all P2, and you are back to a biased set.', '**Stale labels**: your team redefined P1 last month but the bank still holds the old labels. **Leakage**: test tickets end up in the bank, so the eval score looks great and means nothing.'],
+      c: ['warn', 'Deduplicate retrieved examples (e.g. max marginal relevance), re-label the bank when the policy changes, and keep eval cases out of it.'],
+      o: { ex: { c: ['P2: slow for 10% (EU)', 'P2: slow for 12% (EU)', 'P2: slow for 9% (EU)', 'P2: slow for 11% (EU)', 'P2: slow for 10% (US)'], hl: [], bad: [0, 1, 2, 3, 4] }, out: { s: 'bad', l: 'BIASED', t: '"Payments failing for everyone" → P2' } },
+      d: ['- 5 near-identical examples retrieved'], m: ['5 (dupes)', '!81%', '260', '!narrow'] },
+    { tag: 'TRADE-OFF', n: 'When not to', h: 'When not to add examples',
+      p: ['If zero-shot already meets your target on the eval set, examples only add tokens. For **open-ended writing**, examples pull every answer toward the same style. With **reasoning models**, rigid worked examples can constrain the model’s own approach; describe the goal and check the result instead.', 'And never paste real customer tickets containing **personal data** into an example bank without scrubbing them first.'],
+      c: ['key', 'Add examples to fix a measured failure, not by default.'],
+      o: { ex: { c: ['(no examples)'], bad: [], hl: [], dim: [0] }, out: { s: 'good', l: 'ZERO-SHOT', t: '"Reset my password?" → P3 (99% on this class already)' } },
+      f: [['rules', 'llm', 'good'], ['llm', 'out', 'good']], d: ['~ Zero-shot is enough for easy classes'], m: ['0', '99% (easy)', '60', 'n/a'] },
+    { tag: 'CONCEPT', n: 'Interview angle', h: 'Interview: "Your classifier is stuck at 85%. What next?"',
+      p: ['Start with **error analysis**: read 50 failures and group them. Add the failing patterns as examples, balance the labels, then switch to dynamic selection from a bank. Measure every change on a **held-out** eval set that never feeds the bank.', 'If accuracy plateaus and you have thousands of labels and high volume, fine-tune a small model and compare **cost per correct label**.'],
+      c: ['tip', 'Naming leakage, label balance and cost per correct answer is what separates a senior answer from "I would add more examples".'],
+      o: { ex: { c: ['P1: site down', 'P2: slow for 10%', 'P2: export error', 'P3: how-to', 'P3: billing question'], bad: [], hl: [1], dim: [] }, out: { s: 'good', l: 'CORRECT', t: '85% → 96% on the held-out set' } },
+      f: [['rules', 'llm', 'good'], ['bank', 'ex', 'good', 'top-5, deduped'], ['ex', 'llm', 'good'], ['llm', 'out', 'good']], m: ['5 (dynamic)', '+96%', '260', '+strong'] },
     { tag: 'RECAP', n: 'Recap', h: 'Recap: few-shot',
       table: [['Approach', 'Examples', 'Best for'], ['Zero-shot', '0', 'Clear, common tasks'], ['Few-shot', '3–8 fixed', 'Format + judgement'], ['Dynamic', 'Top-k similar', 'Varied inputs'], ['Fine-tune', 'Thousands', 'High volume, stable task']],
       c: ['tip', 'Good examples are balanced, realistic, include edge cases, and are clearly fenced off from the input.'] },
@@ -128,11 +171,12 @@ print(prompt.format(ticket="Login slow for some EU users"))` },
   quiz: [
     ['All your examples are labelled P2. What happens?', ['Nothing', 'The model over-predicts P2', 'The model refuses'], 1, 'Models copy surface patterns, including label frequency.'],
     ['What is dynamic few-shot?', ['Random examples each call', 'Retrieving the most similar examples per input', 'Fine-tuning on examples'], 1, 'Retrieve top-k similar labelled examples and insert them in the prompt.'],
+    ['Your eval-set tickets were also added to the example bank. What goes wrong?', ['Nothing', 'The eval score is inflated because the answers are in the prompt', 'The prompt gets cheaper'], 1, 'Leakage: test cases retrieved as examples make the eval measure memory, not generalisation.'],
   ],
 },
 
 'structured-output': {
-  min: 10,
+  min: 12,
   learn: ['See why "return JSON" breaks in production', 'Use JSON schemas and native structured output', 'Validate with Pydantic', 'Handle missing and unknown values', 'Retry with the validation error'],
   met: ['Parse success', 'Schema valid', 'Correct values', 'Retries'],
   nodes: {
@@ -160,7 +204,7 @@ print(prompt.format(ticket="Login slow for some EU users"))` },
     { tag: 'SOLUTION', n: 'Native mode', h: 'Use native structured output',
       p: ['Modern APIs accept a JSON schema and **constrain decoding** so the output always matches it, either through a structured-output mode or by forcing a tool call.', 'No preamble, no fences, correct types. In LangChain: `llm.with_structured_output(Invoice)`.'],
       c: ['key', 'Prefer native structured output over "please return JSON". It moves validity from *hope* to *guarantee*.'],
-      add: ['app'], o: { raw: { s: 'good', l: 'STRUCTURED', t: '{"vendor":"Kumar Traders","date":"2026-03-03","total":48200.0,"currency":"INR","gst_included":true}' }, parse: { s: 'good', l: 'Pydantic', sub: 'validated object' } },
+      add: ['app'], o: { raw: { s: 'good', l: 'STRUCTURED', t: '{"vendor": "Kumar Traders", "date": "2026-03-03", "total": 48200.0, "currency": "INR", "gst_included": true}' }, parse: { s: 'good', l: 'Pydantic', sub: 'validated object' } },
       f: [['inp', 'llm', 'good'], ['schema', 'llm', 'acc2', 'contract'], ['llm', 'raw', 'good'], ['raw', 'parse', 'good'], ['parse', 'app', 'good', 'insert']],
       d: ['+ Schema-constrained output', '~ Parse success 96% → 100%'], m: ['+100%', '+100%', '95%', '0'] },
     { tag: 'CASE', n: 'Valid but wrong', h: 'Case: valid JSON, invented value',
@@ -173,6 +217,32 @@ print(prompt.format(ticket="Login slow for some EU users"))` },
       c: ['tip', 'Validation errors are excellent prompts. The model usually fixes exactly what you point out.'],
       o: { raw: { s: 'good', l: 'STRUCTURED', t: '{"vendor":"Kumar Traders","date":null,"total":48200.0,…}' } },
       d: ['+ Optional fields + business rules', '+ 1 retry with error message'], m: ['+100%', '+100%', '+98%', '≤ 1'] },
+    { tag: 'CONCEPT', n: 'How it works', h: 'Under the hood: constrained decoding',
+      p: ['The provider turns your schema into a **grammar**. At every step, tokens that would break it get probability zero before sampling. After `{"total":` only a digit or `-` can come next; after `"currency":` only `"INR"` or `"USD"`.', 'The model still chooses *which* valid token. That is why the shape is guaranteed but the values are not.'],
+      c: ['key', 'Tool calls with strict schemas use the same trick, so the arguments always match the tool’s schema.'],
+      o: { llm: { p: 'grammar mask' }, raw: { s: '', l: 'NEXT TOKEN', t: 'after {"total": → allowed: 0-9 and -\nblocked: " a S [ }' } },
+      f: [['schema', 'llm', 'acc2', 'compiled grammar'], ['inp', 'llm', 'good'], ['llm', 'raw', 'good']], d: ['+ Invalid tokens masked at each step'] },
+    { tag: 'CASE', n: 'The numbers', h: 'Case: 10,000 invoices a day',
+      p: ['With "return JSON" in the prompt, 96% of outputs parse: **400 failures a day**. One retry with the error rescues most, leaving about 40 for a human. Native structured output removes parse failures entirely.', 'Values are a separate problem: at 98% correct, **200 records a day** still hold a wrong or missing value. Business rules (total > 0, date not in the future, GST matches the rate) catch roughly half of those before they reach the database.'],
+      c: ['tip', 'Track two numbers: schema-valid rate (should be 100%) and value accuracy on a labelled sample (the real quality metric).'],
+      o: { llm: { p: null }, raw: { s: 'good', l: 'STRUCTURED', t: '{"vendor":"Kumar Traders","date":null,"total":48200.0,…}' }, parse: { badge: '0 parse errors' }, app: { sub: '~100 bad values/day flagged' } },
+      table: [['Setup', 'Parse failures / day', 'Wrong values / day'], ['"Return JSON"', '400', '~200'], ['+ 1 retry', '~40', '~200'], ['Native + business rules', '0', '~100 (rest flagged)']],
+      f: [['inp', 'llm', 'good'], ['schema', 'llm', 'acc2', 'contract'], ['llm', 'raw', 'good'], ['raw', 'parse', 'good'], ['parse', 'app', 'good', '10k/day']], m: ['+100%', '+100%', '98%', '≤ 1'] },
+    { tag: 'TRADE-OFF', n: 'Failure modes', h: 'Where structured output still breaks',
+      p: ['**Truncation**: a 60-line invoice hits `max_tokens` mid-array and the JSON is cut off; check the stop reason and raise the limit or split the job. **Narrow enums**: a EUR invoice is forced into "INR" or "USD"; add "OTHER". **Unsupported schema features**: providers accept a subset of JSON Schema, and some keywords are ignored or rejected.', '**Answer before thinking**: putting the `label` field first makes the model commit before it reasons. When a field needs judgement, put a short `reasoning` field before it.'],
+      c: ['warn', 'Field order is generation order. The model writes the first field first, with no chance to revise it.'],
+      o: { parse: { s: 'bad', badge: 'TRUNCATED' }, raw: { s: 'bad', l: 'max_tokens HIT', t: '{"vendor":"Kumar Traders","line_items":[{"desc":"Steel rod 12mm","qty":40},{"desc":"Ste' }, app: { sub: 'invoices table' } },
+      f: [['inp', 'llm', 'good'], ['llm', 'raw', 'bad', 'stopped'], ['raw', 'parse', 'bad']], d: ['- stop_reason: max_tokens', '- EUR forced into INR'], m: ['!99.7%', '!99.7%', '98%', '1'] },
+    { tag: 'TRADE-OFF', n: 'When not to', h: 'When not to force a schema',
+      p: ['If a **human** reads the output (an email draft, a chat reply), free text is better; a schema adds cost and stiff prose. If the input already has a fixed layout (one supplier’s PDF template), a **regex or parser** is cheaper, faster and exact, with no LLM at all.', 'And for a single label, a tiny enum is plenty. Don’t design a 30-field object when your code reads one field.'],
+      c: ['tip', 'Use the LLM for messy, varied inputs. Use plain code where the format is already known.'],
+      o: { inp: { t: 'Kumar Traders invoice, template v2 (same layout every month).' }, parse: { s: 'good', l: 'regex parser', badge: null, sub: 'fixed template' }, raw: { s: '', l: 'NOT NEEDED', t: 'Template v2: "Total: ₹(\\d[\\d,]*)" → 48,200' } },
+      f: [['inp', 'parse', 'good', 'known layout'], ['parse', 'app', 'good', 'insert']], d: ['~ Known layout → plain code'], m: ['100%', '100%', '+100%', '0'] },
+    { tag: 'CONCEPT', n: 'Interview angle', h: 'Interview: "How do you get reliable JSON from an LLM?"',
+      p: ['Layer it: **native structured output** (or strict tool calls) for shape; **Pydantic** for types; **business rules** for sense; **one retry** with the validation error; **optional fields** so the model can say "unknown"; and a log of failures for review.', 'Then say the key line: constrained decoding guarantees the shape, not the truth, so you still measure value accuracy on a labelled sample.'],
+      c: ['key', 'Mention `stop_reason` and truncation. Few candidates do, and it is a common production bug.'],
+      o: { inp: { t: 'Invoice from Kumar Traders, total ₹48,200.' }, parse: { s: 'good', l: 'Pydantic', sub: 'validated object', badge: null }, raw: { s: 'good', l: 'STRUCTURED', t: '{"vendor":"Kumar Traders","date":null,"total":48200.0,…}' } },
+      f: [['inp', 'llm', 'good'], ['schema', 'llm', 'acc2', 'contract'], ['llm', 'raw', 'good'], ['raw', 'parse', 'good', 'validate'], ['parse', 'app', 'good', 'insert']], m: ['+100%', '+100%', '+98%', '≤ 1'] },
     { tag: 'RECAP', n: 'Recap', h: 'Recap: structured output',
       table: [['Approach', 'Valid JSON', 'Correct values'], ['"Return JSON"', 'Usually', 'Usually'], ['+ schema in prompt', 'Mostly', 'Mostly'], ['Native structured output', 'Always', 'Usually'], ['+ optional fields, validation, retry', 'Always', 'Best']],
       c: ['tip', 'Shape is the model’s job; truth is your validator’s job.'] },
@@ -189,18 +259,19 @@ class Invoice(BaseModel):
     currency: Literal["INR", "USD"]
     gst_included: Optional[bool] = None
 
-llm = ChatAnthropic(model="claude-haiku-5-5", temperature=0)
+llm = ChatAnthropic(model="claude-haiku-5-5")
 extract = llm.with_structured_output(Invoice)          # schema-constrained
 inv = extract.invoke("Invoice from Kumar Traders, total Rs 48,200 incl. GST.")
 print(inv.model_dump())                                 # date=None, not invented` },
   quiz: [
     ['What does native structured output guarantee?', ['Correct values', 'Output that matches the schema', 'No hallucinations'], 1, 'It constrains shape, not truth.'],
     ['A required field is missing from the source. Best schema choice?', ['Keep it required', 'Make it optional and ask for null', 'Remove validation'], 1, 'Required fields push the model to invent values.'],
+    ['A long extraction stops at max_tokens halfway through an array. What do you get?', ['Valid JSON with fewer fields', 'Cut-off JSON that will not parse', 'An automatic retry'], 1, 'Constrained decoding can’t close brackets it never reaches. Check the stop reason, raise the limit or split the job.'],
   ],
 },
 
 'reasoning-models': {
-  min: 9,
+  min: 11,
   learn: ['See why direct answers fail multi-step problems', 'Use chain-of-thought prompting', 'Explain what reasoning models do differently', 'Budget thinking tokens', 'Route tasks to the right kind of model'],
   met: ['Accuracy', 'Output tokens', 'Latency', 'Cost / call'],
   nodes: {
@@ -224,10 +295,10 @@ print(inv.model_dump())                                 # date=None, not invente
       add: ['think'], o: { a: { s: 'good', l: 'CORRECT', t: '₹5,652.67' } }, f: [['q', 'llm', 'good'], ['llm', 'think', 'acc2', 'steps'], ['think', 'a', 'good']],
       d: ['+ Visible reasoning', '~ Accuracy 41% → 86%'], m: ['+86%', '180', '2.1 s', '$0.003'] },
     { tag: 'SOLUTION', n: 'Reasoning models', h: 'Reasoning models think by default',
-      p: ['**Reasoning models** (extended thinking modes in Claude, the o-series and others) are trained with reinforcement learning to produce long internal reasoning before answering: planning, checking, backtracking.', 'You don’t prompt "step by step"; you give a **thinking budget**.'],
+      p: ['**Reasoning models** (extended thinking modes in Claude, the o-series and others) are trained with reinforcement learning to produce long internal reasoning before answering: planning, checking, backtracking.', 'You don’t prompt "step by step"; you choose how much it may think: a token budget on some APIs, an **effort** level (low → max) on newer ones.'],
       c: ['key', 'Reasoning models shine on maths, code, planning and multi-constraint problems.'],
-      o: { llm: { l: 'Reasoning\nmodel', s: 'acc2', p: 'budget: 8k thinking' }, think: { t: 'Annual list 5,988… discount applies before tax… 4,790.40 × 1.18 = 5,652.67… check: rounding OK' } },
-      d: ['+ Thinking budget set', '~ Accuracy 86% → 97%'], m: ['+97%', '1,400', '6 s', '$0.021'] },
+      o: { llm: { l: 'Reasoning\nmodel', s: 'acc2', p: 'effort: high' }, think: { t: 'Annual list 5,988… discount applies before tax… 4,790.40 × 1.18 = 5,652.67… check: rounding OK' } },
+      d: ['+ Thinking effort set', '~ Accuracy 86% → 97%'], m: ['+97%', '1,400', '6 s', '$0.021'] },
     { tag: 'TRADE-OFF', n: 'Cost', h: 'Thinking isn’t free',
       p: ['Thinking tokens are billed (usually as output tokens) and take time. A 2-second answer can become 20 seconds and 10× the cost.', 'For simple tasks such as classification, extraction or lookups, extra thinking adds cost without adding accuracy.'],
       c: ['warn', 'Don’t default every call to maximum thinking. Measure accuracy gain per rupee.'],
@@ -236,19 +307,60 @@ print(inv.model_dump())                                 # date=None, not invente
     { tag: 'SOLUTION', n: 'Route', h: 'Route by difficulty',
       p: ['Send easy tasks to a fast model with no thinking, and hard tasks to a reasoning model with a sensible budget.', 'A cheap classifier, or simple rules, can decide which path a request takes (see **Cost Control & Model Routing**).'],
       c: ['tip', 'Typical split: 80% of traffic is easy. Routing it to a small model cuts cost dramatically.'],
-      o: { llm: { l: 'Router', i: 'route', s: 'good', p: 'easy → fast · hard → think' }, think: { s: '', t: 'Easy: fast model, 0 thinking\nHard: reasoning model, 8k budget' } }, m: ['+96%', '400 avg', '1.8 s avg', '+$0.004'] },
+      o: { llm: { l: 'Router', i: 'route', s: 'good', p: 'easy → fast · hard → think' }, think: { s: '', t: 'Easy: fast model, 0 thinking\nHard: reasoning model, high effort' } }, m: ['+96%', '400 avg', '1.8 s avg', '+$0.004'] },
+    { tag: 'CASE', n: 'The numbers', h: 'Case: 100,000 requests a day',
+      p: ['Say 80% of requests are easy and 20% are hard. Sending **everything** to a reasoning model at about $0.021 a call costs **$2,100 a day** and averages 6 s per answer.', '**Routed**: 80,000 easy calls on a fast model at about $0.0002 cost $16; 20,000 hard calls at $0.021 cost $420. Total **≈ $436 a day**, roughly 80% less, with an average latency near 1.7 s, and the hard questions still get full reasoning.'],
+      c: ['key', 'Routing wins because cost is dominated by the expensive path. Send it only the traffic that needs it.'],
+      o: { q: { t: '100k requests/day: 80% easy, 20% hard' }, think: { t: 'Easy 80k × $0.0002 = $16\nHard 20k × $0.021 = $420' }, a: { l: 'TOTAL', t: '≈ $436/day vs $2,100', s: 'good' } },
+      table: [['Setup', 'Cost / day', 'Avg latency', 'Hard accuracy'], ['All reasoning', '$2,100', '6 s', '97%'], ['All fast, no thinking', '$20', '0.6 s', '41%'], ['Routed 80 / 20', '≈ $436', '≈ 1.7 s', '97%']],
+      m: ['96%', '400 avg', '1.7 s avg', '$0.0044'] },
+    { tag: 'TRADE-OFF', n: 'Failure modes', h: 'How reasoning calls fail',
+      p: ['**Out of room**: thinking uses up `max_tokens` before the answer is written, so you get reasoning and no answer; check the stop reason. **Overthinking**: long deliberation on easy inputs, sometimes talking itself out of a correct first answer. **Timeouts**: a 40-second call behind a 30-second gateway limit; stream long requests.', '**Trusting the trace**: the written reasoning is not a faithful record of how the model reached its answer. Don’t treat it as an audit log, and don’t parse it in code.'],
+      c: ['warn', 'Show users the answer, not the raw reasoning. Many providers return only a summary of the thinking, or nothing, anyway.'],
+      o: { llm: { l: 'Reasoning\nmodel', i: 'llm', s: 'acc2', p: 'max_tokens 2,000' }, q: { t: 'A plan costs ₹499/month, 20% off if paid yearly, plus 18% GST. Yearly total?' }, think: { s: 'bad', t: '499 × 12 = 5,988… discount first or tax first? Check both orders… (2,000 tokens used)' }, a: { s: 'bad', l: 'NO ANSWER', t: 'stop_reason: max_tokens' } },
+      f: [['q', 'llm', 'good'], ['llm', 'think', 'bad', 'ran out'], ['think', 'a', 'bad']], d: ['- Thinking used the whole token limit'], m: ['!0%', '!2,000', '9 s', '$0.03'] },
+    { tag: 'TRADE-OFF', n: 'When not to', h: 'When not to reach for reasoning',
+      p: ['Skip it for **classification, extraction and lookups**, for **latency-critical** features like autocomplete or voice, and for **high-volume** cheap tasks. If the answer is wrong because a **fact is missing**, more thinking won’t help; retrieval will.', 'For exact arithmetic, give the model a **calculator or code tool**: it writes `499*12*0.8*1.18` and gets 5,652.67 every time, instead of doing long multiplication in tokens.'],
+      c: ['tip', 'Reasoning plans; tools compute. Let each do what it is good at.'],
+      o: { llm: { l: 'Fast model', i: 'llm', s: 'good', p: 'calls a calculator' }, think: { s: 'good', l: 'TOOL CALL', t: 'calculator("499*12*0.8*1.18") → 5652.672' }, a: { s: 'good', l: 'CORRECT', t: '₹5,652.67' } },
+      f: [['q', 'llm', 'good'], ['llm', 'think', 'acc2', 'tool'], ['think', 'a', 'good']], d: ['+ Exact maths via a tool'], m: ['+99%', '60', '1.1 s', '+$0.0004'] },
+    { tag: 'CONCEPT', n: 'Interview angle', h: 'Interview: "When would you use a reasoning model?"',
+      p: ['Say it depends on the measured gain: run the eval set with thinking off, at low effort and at high effort, and compare **accuracy, p95 latency and cost per correct answer**. Use reasoning where the gain is real (multi-step maths, code, planning), route the rest to a fast model, and hand exact computation to tools.', 'Then name the risks: token limits, timeouts, and that the reasoning text is not a faithful explanation.'],
+      c: ['key', '"Cost per correct answer" is the phrase to use. A cheaper call that is wrong twice as often is not cheaper.'],
+      o: { llm: { l: 'Router', i: 'route', s: 'good', p: 'easy → fast · hard → think' }, think: { s: '', l: 'THINKING', t: 'Eval: off 41% · low 88% · high 97%\nCost per correct: high wins on the hard set' }, a: { s: 'good', l: 'DECISION', t: 'Route hard → high effort' } },
+      f: [['q', 'llm', 'good'], ['llm', 'think', 'acc2', 'eval'], ['think', 'a', 'good']], m: ['+96%', '400 avg', '1.7 s avg', '+$0.0044'] },
     { tag: 'RECAP', n: 'Recap', h: 'Recap: reasoning',
       table: [['Mode', 'Accuracy (hard)', 'Speed', 'Cost'], ['Direct answer', 'Low', 'Fast', '₹'], ['Chain-of-thought prompt', 'Good', 'Medium', '₹₹'], ['Reasoning model', 'Best', 'Slow', '₹₹₹'], ['Routed', 'Best where needed', 'Fast on average', '₹–₹₹']],
       c: ['tip', 'Give the model room to think when the task needs steps, and not when it doesn’t.'] },
   ],
+  code: { title: 'ANTHROPIC SDK · ROUTED THINKING', src: `import anthropic
+
+client = anthropic.Anthropic()
+
+def ask(question: str, hard: bool) -> str:
+    resp = client.messages.create(
+        model="claude-sonnet-5-5" if hard else "claude-haiku-5-5",
+        max_tokens=16000 if hard else 300,          # thinking counts toward this
+        thinking={"type": "adaptive"},              # the model decides how much to think
+        output_config={"effort": "high" if hard else "low"},
+        messages=[{"role": "user", "content": question}],
+    )
+    if resp.stop_reason == "max_tokens":
+        raise RuntimeError("ran out of tokens before the answer")
+    print("billed output tokens (thinking included):", resp.usage.output_tokens)
+    return "".join(b.text for b in resp.content if b.type == "text")
+
+print(ask("Rs 499/month, 20% off if paid yearly, plus 18% GST. Yearly total?", hard=True))
+print(ask('Spam or not? "Win a free iPhone!!!"', hard=False))` },
   quiz: [
     ['Why does chain-of-thought help?', ['It raises temperature', 'Intermediate steps become context for later tokens', 'It uses a bigger model'], 1, 'Written steps are context the model can build on.'],
     ['Which task gains least from a big thinking budget?', ['Multi-step tax calculation', 'Spam / not spam on obvious emails', 'Planning a migration'], 1, 'Simple classification gains little; you pay for tokens anyway.'],
+    ['A reasoning call returns thinking but no final answer. Most likely cause?', ['Temperature too high', 'The token limit ran out during thinking', 'The prompt lacked "step by step"'], 1, 'Thinking counts toward max_tokens. Check the stop reason, then raise the limit or lower the effort.'],
   ],
 },
 
 'prompt-versioning': {
-  min: 8,
+  min: 11,
   learn: ['See why ad-hoc prompt edits cause regressions', 'Store prompts as versioned artifacts', 'Gate changes with an eval set', 'Roll out with canaries and roll back fast', 'Tie every trace to a prompt version'],
   met: ['Live version', 'Eval score', 'Regressions', 'Rollback time'],
   nodes: {
@@ -285,6 +397,27 @@ print(inv.model_dump())                                 # date=None, not invente
       p: ['Log the prompt version, model and parameters with every request trace. When a complaint arrives, you know exactly what produced that answer.', 'You can also compare quality per version over time.'],
       c: ['key', 'If you can’t answer "which prompt produced this output?", you can’t debug it.'],
       add: ['trace'], f: [['reg', 'prod', 'good'], ['prod', 'trace', 'good', 'log']], d: ['+ Version in every trace'], m: ['triage@v4', '94%', '0', 'seconds'] },
+    { tag: 'CASE', n: 'The numbers', h: 'Case: the "be concise" edit, with a gate',
+      p: ['v5 adds "be concise". The 200-case eval runs in about 3 minutes and costs a few cents on a small model. Result: overall score 94% → 95%, but **2 must-pass cases fail**: the refund reply drops the required legal sentence.', 'Without the gate, the same kind of edit ran for a week last time: 10,000 calls a day × 7 days = **70,000 answers**, and with refunds about 1 in 20 of traffic, ~3,500 non-compliant replies. With the gate, v5 never ships.'],
+      c: ['key', 'A rising average can hide a broken must-pass case. Gate on both: the overall score and a list of cases that must never fail.'],
+      o: { evals: { sub: '200 cases · 3 min · cents', s: 'acc2' }, prompt: { l: 'triage@v5', sub: 'blocked' }, trace: { t: 'eval v5: 95% overall · 2 must-pass FAILED (refund legal line)' } },
+      table: [['', 'No gate', 'Eval gate'], ['Time to detect', '~7 days', '3 minutes'], ['Bad answers shipped', '~3,500', '0'], ['Cost of the check', '—', 'a few cents']],
+      f: [['prompt', 'evals', 'acc2', 'test v5'], ['evals', 'reg', 'bad', 'blocked'], ['reg', 'prod', 'good', 'stays v4']], m: ['triage@v4', '95% (v5)', '+0 shipped', 'seconds'] },
+    { tag: 'TRADE-OFF', n: 'Failure modes', h: 'How prompt versioning still fails',
+      p: ['**Floating "latest"**: the app pulls the newest prompt, so an edit in the registry goes live with no review. **Model drift**: the provider updates or retires a model alias and behaviour shifts with no prompt change; pin the model ID too. **Stale evals**: the eval set still reflects last year’s traffic.', '**Overfitting the eval**: tuning wording until all 200 cases pass, then failing on new real inputs. Refresh the set with recent production samples every month.'],
+      c: ['warn', 'Pin three things together: prompt version, model ID and parameters. Change one at a time, and run the evals for each.'],
+      o: { evals: { s: 'bad', sub: '200 cases from last year' }, prompt: { l: 'triage@latest', sub: 'floating' }, prod: { s: 'bad', badge: 'DRIFT' }, trace: { t: 'request 91c0 · prompt triage@latest · model alias · ?' } },
+      f: [['dev', 'prompt', 'good', 'edit'], ['prompt', 'reg', 'good'], ['reg', 'prod', 'bad', 'pulls latest']], d: ['- Unpinned prompt and model'], m: ['!unknown', '?', '!?', 'hours'] },
+    { tag: 'TRADE-OFF', n: 'When not to', h: 'When a registry is overkill',
+      p: ['A weekend prototype or an internal script with one user does not need a prompt registry and canary rollouts. A prompt in a file under git, plus 10 saved test inputs, is enough.', 'Add the heavier machinery when real users depend on the output, when several people edit prompts, or when non-engineers need to change wording without a deploy.'],
+      c: ['tip', 'Process should grow with risk. Start with git and a test file; add a registry when the team or the traffic grows.'],
+      o: { evals: { s: '', sub: '10 saved inputs' }, prompt: { l: 'prompts/triage.md', sub: 'in git' }, prod: { s: '', badge: null, l: 'Internal script', sub: '1 user' }, trace: { t: 'git log prompts/triage.md → 6 commits' } },
+      hide: ['reg'], f: [['dev', 'prompt', 'good', 'edit'], ['prompt', 'evals', 'acc2', 'quick check'], ['prompt', 'prod', 'good', 'run']], d: ['~ Git file + quick tests'], m: ['git sha', 'quick check', '—', 'git revert'] },
+    { tag: 'CONCEPT', n: 'Interview angle', h: 'Interview: "How do you ship a prompt change safely?"',
+      p: ['Treat it like a code change: a **diff** in review, an **eval run** in CI with a score threshold and must-pass cases, a **canary** to 5% with live metrics, **instant rollback** by pointing back to the old version, and the **version in every trace**.', 'Extra credit: pin the model ID, refresh the eval set from production, and combine an LLM judge with a few human spot checks for subjective quality.'],
+      c: ['key', 'The best answers sound like release engineering, because that is what it is.'],
+      add: ['reg'], o: { evals: { s: 'good', sub: '200 cases · refreshed monthly' }, prompt: { l: 'triage@v6', sub: 'reviewed diff' }, prod: { s: 'good', l: 'Production', sub: '10k calls/day', badge: null }, trace: { t: 'request 8f2a · prompt triage@v6 · model haiku · 412 tokens' } },
+      f: [['dev', 'prompt', 'good', 'PR'], ['prompt', 'evals', 'acc2', 'CI'], ['evals', 'reg', 'good', 'publish'], ['reg', 'prod', 'good', 'canary 5%'], ['prod', 'trace', 'good', 'log']], m: ['triage@v6', '+96%', '+0', '+seconds'] },
     { tag: 'RECAP', n: 'Recap', h: 'Recap: prompt versioning',
       table: [['Practice', 'Prevents'], ['Versioned registry', '"Which prompt is live?"'], ['Eval gate', 'Silent regressions'], ['Canary rollout', 'Big-bang failures'], ['Instant rollback', 'Long outages'], ['Version in traces', 'Undebuggable answers']],
       c: ['tip', 'Prompt changes get the same discipline as code changes: review, test, staged rollout, rollback.'] },
@@ -294,7 +427,7 @@ from langchain_anthropic import ChatAnthropic
 
 client = Client()
 prompt = client.pull_prompt("triage:v3")          # pinned version, not "latest"
-chain = prompt | ChatAnthropic(model="claude-haiku-5-5", temperature=0)
+chain = prompt | ChatAnthropic(model="claude-haiku-5-5")
 
 # CI: run the eval set before publishing a new version
 # results = client.evaluate(chain.invoke, data="triage-regression", evaluators=[...])
@@ -302,6 +435,7 @@ chain = prompt | ChatAnthropic(model="claude-haiku-5-5", temperature=0)
   quiz: [
     ['What should gate a prompt change before production?', ['A single manual test', 'An eval set of representative cases', 'Model temperature'], 1, 'Regression suites catch the non-local effects of prompt edits.'],
     ['Why log the prompt version per request?', ['To reduce cost', 'To debug which prompt produced an answer', 'Required by the API'], 1, 'Traceability makes complaints debuggable.'],
+    ['Your app loads "triage:latest" from the registry. What is the risk?', ['Slower calls', 'Any registry edit goes live without review or evals', 'Higher token cost'], 1, 'Pin versions so that only reviewed, eval-gated prompts reach production.'],
   ],
 },
 };
