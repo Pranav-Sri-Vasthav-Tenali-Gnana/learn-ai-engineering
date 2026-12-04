@@ -40,3 +40,27 @@ Run `node tools/check.mjs` to list missing lessons per module. A module whose `f
 - [x] README, live URL checked
 
 Commit and push after each module (`git push` uses Git Credential Manager; `gh` login is expired).
+
+## Expansion 2026-12-04: new topics + 10–12 step lessons (Phase 1 of 3)
+The user wants Grounded at the same depth as the other hub courses, in this order: (1) missing topics and deeper lessons, (2) guided projects (8, like Fanout's Projects tab), (3) Test Yourself (45 questions per lesson, like Dunder/Joinery). This section covers Phase 1.
+
+**New syllabus (already in `js/course.js`):** m25 How LLMs Are Built, m27 APIs & Context Engineering, m28 Agents in Depth, m29 Beyond LangChain (track "Other Frameworks"), m30 Data & Feedback Loops, m31 Responsible AI & Governance, m26 Inference & Self-hosting, plus `prompt-cicd` in m09 and `diffusion` in m21. 149 lessons in 31 modules. New module lessons go in `js/lessons/<module id>.js`; unwritten lessons show the "being written" stub.
+
+**Depth rule:** every lesson has **10–12 steps**. Reference: `why-rag` in `js/lessons/m04.js` (grown from 7 to 12 steps), and `rag-pipeline` (11).
+- Keep good existing steps; add what is missing, typically: each problem as its own step; the obvious alternative and why it fails; a **CASE** step that traces one concrete example with real numbers (a `table` helps); failure modes; a **when not to** step; the interview angle; a RECAP table.
+- The diagram must move: nearly every step changes `show/add/o/f/m`. No more than 3 steps in a row with an identical diagram (the walker flags it). Nodes stay inside 1000×520 and must not overlap.
+- `min` ≈ number of steps; `learn` has 5 items; quiz 3 questions `[q, opts, answerIdx, why]` (Test Yourself comes in Phase 3).
+- A `code` block where real code helps (most new lessons). Code must be correct for the library's current API; when an API is moving fast, show the stable concept and say which version it reflects.
+- Text is original (never copied from docs, papers or books), accurate, and written for someone new to the topic. Use `**bold**`, `` `code` ``, `*italic*` only.
+
+**Verify each module before publishing:**
+1. `node tools/check.mjs --strict <module ids>` → 0 problems (fails any lesson outside 10–12 steps).
+2. Browser: preview `learn-ai-engineering` (port 5179, config in learn-rest-api/.claude/launch.json), open `http://localhost:5179/dev.html` (git-ignored ungated copy of index.html; reload after editing, lesson modules are cached), then in the console:
+   `JSON.stringify(await (await import('/tools/walklessons.js?' + Date.now())).walkModule('m04'))` → no problems, no errors. Look at a few steps' screenshots too.
+3. Publish per module: stage only your own lesson files (+ your BUILD_PLAN tick), commit with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`, `git push` (on rejection `git pull --rebase`, then push). Never commit `js/gate.json`.
+
+**Status (tick when a module is at 10–12 steps everywhere and published):**
+- [ ] m01 [ ] m02 [ ] m25 [ ] m27 [ ] m03 [ ] m13 [ ] m04 [ ] m05 [ ] m06 [ ] m28
+- [ ] m07 [ ] m14 [ ] m15 [ ] m16 [ ] m17 [ ] m18 [ ] m19 [ ] m20 [ ] m29
+- [ ] m08 [ ] m30 [ ] m09 [ ] m10 [ ] m31 [ ] m26 [ ] m11 [ ] m21
+- [ ] m12 [ ] m22 [ ] m23 [ ] m24

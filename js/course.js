@@ -14,6 +14,19 @@ export const MODULES = [
     ['reasoning-models', 'Reasoning Models', 'Thinking before answering: when it helps and what it costs.'],
     ['prompt-versioning', 'Prompt Versioning', 'Prompts are code. Version them, test them, roll them back.'] ] },
 
+  { g: 'Foundations', id: 'm25', t: 'How LLMs Are Built', c: '#f59e0b', lv: 'Intermediate', d: 'Where the model’s abilities come from: pretraining, instruction tuning, preference learning and scale.', ls: [
+    ['pretraining', 'Pretraining: Next-Token Prediction at Scale', 'Trillions of tokens, one objective, and where a model’s knowledge comes from.'],
+    ['instruction-tuning', 'Instruction Tuning (SFT)', 'Turning a text predictor into an assistant that follows requests.'],
+    ['rlhf-dpo', 'RLHF & DPO: Learning from Preferences', 'Reward models, PPO and the simpler DPO: how models learn what people prefer.'],
+    ['scaling-laws', 'Scaling Laws & Compute', 'Parameters, data and compute: why bigger worked, and what compute-optimal training changed.'],
+    ['hallucinations', 'Why Models Hallucinate', 'Fluent guesses: the causes, the kinds and the mitigations.'] ] },
+  { g: 'Foundations', id: 'm27', t: 'APIs & Context Engineering', c: '#fb7185', lv: 'Intermediate', d: 'Calling models well: provider APIs, what goes into the context window, long sessions, caching and failure handling.', ls: [
+    ['llm-apis', 'LLM APIs in Practice', 'Messages, roles, streaming, stop reasons and token usage across providers.'],
+    ['context-engineering', 'Context Engineering', 'Deciding exactly what the model sees: instructions, tools, data and history.'],
+    ['context-compaction', 'Long Sessions & Compaction', 'Summarise, trim and offload so long conversations stay sharp and affordable.'],
+    ['provider-caching-batch', 'Prompt Caching & Batch APIs', 'Provider discounts for repeated prefixes and for work that can wait.'],
+    ['rate-limits-retries', 'Rate Limits, Retries & Fallbacks', 'Backoff, timeouts, idempotency and a second provider when the first fails.'] ] },
+
   { g: 'Retrieval & RAG', id: 'm03', t: 'Vector Search', c: '#60a5fa', lv: 'Beginner', d: 'Finding the right text by meaning, fast, across millions of vectors.', ls: [
     ['similarity', 'Similarity Metrics', 'Cosine, dot product and distance: how "close" is measured.'],
     ['vector-db', 'Vector Databases', 'Where embeddings live, and how to choose one.'],
@@ -46,6 +59,14 @@ export const MODULES = [
     ['mcp', 'Model Context Protocol (MCP)', 'One standard plug between models and tools.'],
     ['agent-memory', 'Agent Memory', 'Short-term, long-term, and what is worth remembering.'],
     ['multi-agent', 'Multi-agent Orchestration', 'Supervisors, specialists and handoffs, and when one agent is enough.'] ] },
+
+  { g: 'Agents', id: 'm28', t: 'Agents in Depth', c: '#f97316', lv: 'Advanced', d: 'Making agents plan, check their work, run code, use computers, and prove they work.', ls: [
+    ['planning-patterns', 'Planning Patterns', 'ReAct, plan-and-execute and ReWOO: when an agent should think ahead.'],
+    ['reflection', 'Reflection & Self-correction', 'Critique, retry and verify before answering.'],
+    ['code-sandboxes', 'Code Execution & Sandboxes', 'Letting agents run code without letting them run your machine.'],
+    ['computer-use', 'Computer-use & Browser Agents', 'Agents that click, type and read screens, and how to keep them safe.'],
+    ['agent-evals', 'Evaluating Agents', 'Task success, trajectories, tool accuracy and cost per task.'],
+    ['a2a', 'Agent-to-Agent (A2A) Protocols', 'Agents from different teams and vendors discovering and calling each other.'] ] },
 
   { g: 'LangChain Ecosystem', id: 'm07', f: ['m07', 'm07b'], t: 'Lang 1 · Ecosystem & LCEL', c: '#a78bfa', lv: 'Intermediate', d: 'The map of the ecosystem, the Runnable interface, and composing chains with LCEL.', ls: [
     ['lc-architecture', 'Ecosystem Architecture', 'How core, integrations, LangChain, LangGraph, LangSmith and LangMem fit together.'],
@@ -85,24 +106,52 @@ export const MODULES = [
     ['lg-self-host', 'Self-hosting with FastAPI', 'Serve a graph yourself: endpoints, streaming and persistence.'],
     ['lg-production', 'Production Checklist', 'Limits, retries, timeouts, secrets, tracing and evals before launch.'] ] },
 
+  { g: 'Other Frameworks', id: 'm29', t: 'Beyond LangChain', c: '#a3e635', lv: 'Intermediate', d: 'The other tools interviewers ask about, and when to use no framework at all.', ls: [
+    ['llamaindex', 'LlamaIndex', 'Data-first RAG: indexes, query engines and workflows.'],
+    ['dspy', 'DSPy', 'Programming, not prompting: signatures, modules and optimisers.'],
+    ['agent-sdks', 'OpenAI Agents SDK & Claude Agent SDK', 'Vendor agent toolkits: agents, handoffs, guardrails and tools.'],
+    ['pydantic-ai-instructor', 'Pydantic AI & Instructor', 'Typed outputs and typed agents built on Pydantic.'],
+    ['crewai-autogen', 'CrewAI & AutoGen', 'Role-based crews and conversational multi-agent frameworks.'],
+    ['choosing-frameworks', 'Choosing a Framework (or None)', 'When a framework pays for itself and when plain code wins.'] ] },
+
   { g: 'Quality & Production', id: 'm08', t: 'Evaluation', c: '#22d3ee', lv: 'Intermediate', d: 'Proving your system works, and catching it when it stops working.', ls: [
     ['why-evals', 'Why Evals', '"It looked fine when I tried it" doesn’t scale.'],
     ['retrieval-metrics', 'Retrieval Metrics', 'Recall@k, precision, MRR and nDCG.'],
     ['generation-metrics', 'Generation Metrics', 'Faithfulness, answer relevance and context precision.'],
     ['llm-as-judge', 'LLM-as-Judge', 'Using a model to grade a model, without fooling yourself.'],
     ['golden-datasets', 'Golden Datasets & Regression', 'A test suite for answers, run on every change.'] ] },
+  { g: 'Quality & Production', id: 'm30', t: 'Data & Feedback Loops', c: '#4ade80', lv: 'Advanced', d: 'Data is the moat: synthetic data, feedback, labeling and batch pipelines.', ls: [
+    ['synthetic-data', 'Synthetic Data Generation', 'Using models to create eval sets and training data, without fooling yourself.'],
+    ['data-flywheel', 'The Data Flywheel', 'Turning user feedback and logs into better prompts, data and models.'],
+    ['llm-labeling', 'LLM-assisted Labeling', 'Labels at scale with models, and human review where it counts.'],
+    ['batch-pipelines', 'Batch LLM Pipelines', 'Classifying and extracting from millions of records reliably and cheaply.'] ] },
   { g: 'Quality & Production', id: 'm09', t: 'Production', c: '#f87171', lv: 'Advanced', d: 'Fast, cheap, observable and safe under real traffic.', ls: [
     ['latency-streaming', 'Latency & Streaming', 'Time to first token, and why users feel it most.'],
     ['caching', 'Prompt & Semantic Caching', 'Don’t pay twice for the same work.'],
     ['cost-routing', 'Cost Control & Model Routing', 'Small models for easy work, big models for hard work.'],
     ['observability', 'Observability', 'Traces, dashboards and feedback loops.'],
-    ['guardrails', 'Guardrails', 'Validate what goes in and what comes out.'] ] },
+    ['guardrails', 'Guardrails', 'Validate what goes in and what comes out.'],
+    ['prompt-cicd', 'LLMOps: CI/CD for Prompts & Models', 'Evals as gates, staged rollouts and rollback for prompt and model changes.'] ] },
   { g: 'Quality & Production', id: 'm10', t: 'Security', c: '#e879f9', lv: 'Advanced', d: 'Attacks that only exist because a model reads untrusted text.', ls: [
     ['prompt-injection', 'Prompt Injection', 'When the data starts giving orders.'],
     ['permission-aware-retrieval', 'Permission-aware Retrieval', 'Users must only retrieve what they may read.'],
     ['data-leakage', 'Data Leakage & PII', 'Keeping secrets out of prompts, logs and answers.'],
     ['jailbreaks', 'Jailbreaks & Output Filtering', 'Defence in depth when a model is talked out of its rules.'] ] },
 
+  { g: 'Quality & Production', id: 'm31', t: 'Responsible AI & Governance', c: '#c084fc', lv: 'Advanced', d: 'Fairness, red-teaming, regulation, documentation and data rights.', ls: [
+    ['bias-fairness', 'Bias & Fairness', 'Where bias enters, how to measure it, and what to do about it.'],
+    ['red-teaming', 'Red-teaming Programs', 'Systematic attacks before your users find them.'],
+    ['ai-regulation', 'AI Regulation & the EU AI Act', 'Risk tiers, obligations and what engineers must record.'],
+    ['transparency', 'Transparency: Model & System Cards', 'Documenting what a system does, how it was tested and its limits.'],
+    ['licensing-ip', 'Licensing, Copyright & Data Rights', 'Model licences, training data and who owns the output.'] ] },
+
+  { g: 'Models', id: 'm26', t: 'Inference & Self-hosting', c: '#eab308', lv: 'Advanced', d: 'What happens on the GPU: memory, KV cache, batching, quantization, and running open models yourself.', ls: [
+    ['gpu-memory', 'GPU & VRAM Math', 'How much memory a model needs: weights, activations and the KV cache.'],
+    ['kv-cache', 'The KV Cache', 'Why the next token is cheap to generate, and what fills your GPU.'],
+    ['batching-vllm', 'Continuous Batching & vLLM', 'PagedAttention and batching that keep an expensive GPU busy.'],
+    ['quantization', 'Quantization', 'FP16 to INT4: GPTQ, AWQ and GGUF, and how much quality you lose.'],
+    ['speculative-decoding', 'Speculative Decoding', 'A small draft model guesses, the big one checks: same output, faster.'],
+    ['local-models', 'Running Open Models Locally', 'Ollama, llama.cpp and open-weight model licences.'] ] },
   { g: 'Models', id: 'm11', t: 'Customizing Models', c: '#facc15', lv: 'Advanced', d: 'When and how to change the model itself.', ls: [
     ['prompt-rag-finetune', 'Prompting vs RAG vs Fine-tuning', 'A decision framework you can defend.'],
     ['lora', 'LoRA & PEFT', 'Fine-tune billions of weights by training a few million.'],
@@ -111,7 +160,8 @@ export const MODULES = [
   { g: 'Models', id: 'm21', t: 'Multimodal & Voice', c: '#fde047', lv: 'Advanced', d: 'Beyond text: images, documents and speech.', ls: [
     ['vision-models', 'Vision-Language Models', 'How models read images, charts and screenshots.'],
     ['document-ai', 'Multimodal RAG over Documents', 'Retrieving and answering from pages with tables, charts and scans.'],
-    ['voice-agents', 'Voice Agents', 'Speech-to-text, LLM, text-to-speech, and the latency budget.'] ] },
+    ['voice-agents', 'Voice Agents', 'Speech-to-text, LLM, text-to-speech, and the latency budget.'],
+    ['diffusion', 'Image Generation & Diffusion', 'From noise to pictures: how diffusion models work and where they are used.'] ] },
 
   { g: 'Capstone', id: 'm12', t: 'Whole Systems', c: '#94a3b8', lv: 'Capstone', d: 'Everything together: four real systems, designed end to end.', ls: [
     ['support-bot', 'Design a Support Chatbot', 'RAG, escalation and memory for customer support.'],
