@@ -60,7 +60,7 @@ The user wants Grounded at the same depth as the other hub courses, in this orde
 3. Publish per module: stage only your own lesson files (+ your BUILD_PLAN tick), commit with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`, `git push` (on rejection `git pull --rebase`, then push). Never commit `js/gate.json`.
 
 **Status (tick when a module is at 10–12 steps everywhere and published):**
-- [ ] m01 [ ] m02 [x] m25 [ ] m27 [ ] m03 [x] m13 [ ] m04 [ ] m05 [x] m06 [ ] m28
+- [ ] m01 [ ] m02 [x] m25 [ ] m27 [ ] m03 [x] m13 [x] m04 [ ] m05 [x] m06 [ ] m28
 - [ ] m07 [ ] m14 [ ] m15 [ ] m16 [ ] m17 [ ] m18 [ ] m19 [ ] m20 [ ] m29
 - [ ] m08 [x] m30 [ ] m09 [ ] m10 [ ] m31 [ ] m26 [ ] m11 [x] m21
 - [ ] m12 [ ] m22 [ ] m23 [ ] m24
