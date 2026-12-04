@@ -62,5 +62,5 @@ The user wants Grounded at the same depth as the other hub courses, in this orde
 **Status (tick when a module is at 10–12 steps everywhere and published):**
 - [ ] m01 [ ] m02 [x] m25 [ ] m27 [ ] m03 [x] m13 [ ] m04 [ ] m05 [x] m06 [ ] m28
 - [ ] m07 [ ] m14 [ ] m15 [ ] m16 [ ] m17 [ ] m18 [ ] m19 [ ] m20 [ ] m29
-- [ ] m08 [x] m30 [ ] m09 [ ] m10 [ ] m31 [ ] m26 [ ] m11 [ ] m21
+- [ ] m08 [x] m30 [ ] m09 [ ] m10 [ ] m31 [ ] m26 [ ] m11 [x] m21
 - [ ] m12 [ ] m22 [ ] m23 [ ] m24
