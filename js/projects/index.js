@@ -13,7 +13,7 @@ export const PROJECTS = [
   { id: 'production-rag', kind: 'Retrieval', t: 'Production RAG over Company Docs', lv: 'Advanced', c: '#34d399', ready: false,
     d: 'Take RAG to 2 million documents and 5,000 employees: ingestion pipeline, hybrid search, re-ranking, permissions, freshness, caching, evals and cost.',
     covers: 'ingestion · BM25 + vectors + RRF · re-ranking · ACL filters · incremental indexing · semantic cache · evals · cost' },
-  { id: 'agent-from-scratch', kind: 'Agents', t: 'A Tool-using Agent from Scratch', lv: 'Intermediate', c: '#fb923c', ready: false,
+  { id: 'agent-from-scratch', kind: 'Agents', t: 'A Tool-using Agent from Scratch', lv: 'Intermediate', c: '#fb923c', ready: true,
     d: 'Write the agent loop yourself: tool schemas, parsing and validating model output, running tools, retries, step and cost budgets, memory, and MCP.',
     covers: 'tool calling · agent loop · JSON validation · retries · budgets · memory · MCP · tracing' },
   { id: 'multi-agent-workflow', kind: 'Agents', t: 'A Multi-agent Research Workflow', lv: 'Advanced', c: '#f97316', ready: false,
