@@ -19,7 +19,7 @@ export const PROJECTS = [
   { id: 'multi-agent-workflow', kind: 'Agents', t: 'A Multi-agent Research Workflow', lv: 'Advanced', c: '#f97316', ready: false,
     d: 'Build a LangGraph-style state graph for a research assistant: state and reducers, routing, parallel workers, checkpoints, human approval and handoffs.',
     covers: 'state graphs · reducers · conditional edges · fan-out/fan-in · checkpoints · human-in-the-loop · supervisor vs swarm' },
-  { id: 'llm-gateway', kind: 'Platform', t: 'An LLM Gateway', lv: 'Advanced', c: '#60a5fa', ready: false,
+  { id: 'llm-gateway', kind: 'Platform', t: 'An LLM Gateway', lv: 'Advanced', c: '#60a5fa', ready: true,
     d: 'One front door for every model call in a company: routing by difficulty, fallbacks, rate limits and token budgets, semantic caching, streaming and cost tracking.',
     covers: 'model routing · fallbacks · circuit breakers · token buckets · semantic cache · streaming · cost attribution' },
   { id: 'eval-pipeline', kind: 'Platform', t: 'An Evaluation & Observability Pipeline', lv: 'Advanced', c: '#a78bfa', ready: false,
