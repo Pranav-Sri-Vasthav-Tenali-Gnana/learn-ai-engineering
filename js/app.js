@@ -108,13 +108,10 @@ function lessonShell(L) {
 }
 
 function hl(src) {
-  return esc(src).split('\n').map(line => {
-    const ci = line.indexOf('#');
-    let code = ci >= 0 ? line.slice(0, ci) : line, cm = ci >= 0 ? line.slice(ci) : '';
-    code = code.replace(/(&quot;.*?&quot;|'.*?')/g, '<span class="str">$1</span>')
-      .replace(/\b(from|import|def|return|class|async|await|for|in|if|else|with|as|lambda|None|True|False|while|yield)\b/g, '<span class="kw">$1</span>');
-    return code + (cm ? `<span class="cm">${cm}</span>` : '');
-  }).join('\n');
+  // One left-to-right pass over the escaped source, so a keyword never matches inside a span we added
+  // and a # inside a string is not taken for a comment.
+  return esc(src).replace(/(&quot;.*?&quot;|'[^'\n]*')|(#[^\n]*)|\b(from|import|def|return|class|async|await|for|in|if|else|elif|with|as|lambda|None|True|False|while|yield|try|except|raise|not|and|or|is|pass)\b/g,
+    (m, str, cm, kw) => str ? `<span class="str">${str}</span>` : cm ? `<span class="cm">${cm}</span>` : `<span class="kw">${kw}</span>`);
 }
 
 function renderStep(instantPrev = false) {
