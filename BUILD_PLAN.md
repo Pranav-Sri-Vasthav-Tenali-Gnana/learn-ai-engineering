@@ -77,4 +77,4 @@ A **Projects** tab (`#/projects[/<id>/<step>]`) with 8 long, hands-on builds, po
 
 **Verify:** `node tools/checkprojects.mjs <id> --py <scratch dir>` → 0 problems, then run every exported `.py`; browser (preview `learn-ai-engineering`, `http://localhost:5179/dev.html#/projects/<id>/1`): `JSON.stringify(await (await import('/tools/walkprojects.js?'+Date.now())).walk('<id>'))` → no problems, no errors; try one task of each kind by hand, including running a code task.
 
-**Status:** [x] rag-from-scratch [x] production-rag [x] agent-from-scratch [x] multi-agent-workflow [x] llm-gateway [x] eval-pipeline [ ] fine-tuning-pipeline [x] guardrails-layer
+**Status:** [x] rag-from-scratch [x] production-rag [x] agent-from-scratch [x] multi-agent-workflow [x] llm-gateway [x] eval-pipeline [x] fine-tuning-pipeline [x] guardrails-layer

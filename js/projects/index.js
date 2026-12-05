@@ -25,7 +25,7 @@ export const PROJECTS = [
   { id: 'eval-pipeline', kind: 'Platform', t: 'An Evaluation & Observability Pipeline', lv: 'Advanced', c: '#a78bfa', ready: true,
     d: 'Prove a change made things better: golden datasets, retrieval and answer metrics, LLM-as-judge with calibration, a CI regression gate, tracing and online monitoring.',
     covers: 'golden sets · recall/MRR/nDCG · faithfulness · LLM-as-judge · CI gates · tracing · drift and online evals' },
-  { id: 'fine-tuning-pipeline', kind: 'Models & Safety', t: 'A Fine-tuning Pipeline', lv: 'Advanced', c: '#facc15', ready: false,
+  { id: 'fine-tuning-pipeline', kind: 'Models & Safety', t: 'A Fine-tuning Pipeline', lv: 'Advanced', c: '#facc15', ready: true,
     d: 'Decide whether to fine-tune, then do it properly: data collection and cleaning, splits, LoRA settings, distillation, benchmarking against the base model, and safe rollout.',
     covers: 'prompt vs RAG vs fine-tune · data prep · LoRA · distillation · benchmarks · VRAM · canary and rollback' },
   { id: 'guardrails-layer', kind: 'Models & Safety', t: 'A Guardrails & Security Layer', lv: 'Advanced', c: '#e879f9', ready: true,
