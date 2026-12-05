@@ -90,4 +90,4 @@ Ported from Dunder (learn-python) at the same depth: a **Test yourself** tab (`#
 **Verify each module:** `node tools/checktests.mjs <module id>` → 0 problems; `node tools/verifytests.mjs <module id>` → 0 problems (runs every `o` and `c` with local Python); then open `http://localhost:5179/dev.html#/test/<lessonId>` (preview `learn-ai-engineering`), answer a few questions and run one coding task.
 **Publish per module:** stage only `js/tests/<module id>.js` (+ your Status tick), commit with the Co-Authored-By line, push (`git pull --rebase` on rejection). Never commit `js/gate.json`.
 
-**Status:** [ ] m01 [ ] m02 [ ] m25 [ ] m27 [ ] m03 [ ] m13 [ ] m04 [ ] m05 [ ] m06 [ ] m28 [ ] m07 [ ] m14 [ ] m15 [ ] m16 [ ] m17 [ ] m18 [ ] m19 [ ] m20 [ ] m29 [ ] m08 [ ] m30 [ ] m09 [ ] m10 [ ] m31 [ ] m26 [ ] m11 [x] m21 [ ] m12 [ ] m22 [ ] m23 [ ] m24
+**Status:** [ ] m01 [ ] m02 [ ] m25 [ ] m27 [ ] m03 [ ] m13 [ ] m04 [ ] m05 [ ] m06 [ ] m28 [ ] m07 [ ] m14 [ ] m15 [x] m16 [ ] m17 [ ] m18 [ ] m19 [ ] m20 [ ] m29 [ ] m08 [ ] m30 [ ] m09 [ ] m10 [ ] m31 [ ] m26 [ ] m11 [x] m21 [ ] m12 [ ] m22 [ ] m23 [ ] m24
