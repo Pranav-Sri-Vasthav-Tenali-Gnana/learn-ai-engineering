@@ -462,7 +462,7 @@ export default {
     { tag: 'SOLUTION', n: 'Humans & audit', h: 'Exception queue and audit trail',
       p: ['Reviewers see the document, extracted fields, failed checks and highlighted regions; they correct and approve. Every value records its source (model, rule, human) and timestamp.', 'Corrections become training and eval data.'],
       c: ['warn', 'KYC data is sensitive: encrypt, restrict access, set retention per regulation.'],
-      o: { val: { s: '', sub: 'rules + cross-checks' }, q: { s: 'good', sub: 'highlighted fields, 45 s each' } }, f: [['ext', 'val', 'good'], ['val', 'erp', 'good'], ['val', 'q', 'bad'], ['q', 'erp', 'good', 'corrected']] },
+      o: { val: { s: '', sub: 'rules + cross-checks' }, q: { s: 'good', sub: '45 s per document' } }, f: [['ext', 'val', 'good'], ['val', 'erp', 'good'], ['val', 'q', 'bad'], ['q', 'erp', 'good', 'corrected']] },
     { tag: 'SOLUTION', n: 'Evaluate', h: 'Evaluate on a labelled set, then sample production',
       p: ['A gold set of 2,000 documents, stratified by type and quality (clean PDF, scan, phone photo), with every field labelled. Report field accuracy, document accuracy and straight-through rate per stratum. In production, a random 1% of automatically processed documents gets a human check every week, so drift is caught.', 'Track exception reasons: if "GSTIN unreadable" spikes, a supplier changed its template or a scanner broke.'],
       c: ['tip', 'Audit the automatic path continuously. It is the part no human looks at otherwise.'],
