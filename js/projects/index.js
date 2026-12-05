@@ -10,7 +10,7 @@ export const PROJECTS = [
   { id: 'rag-from-scratch', kind: 'Retrieval', t: 'RAG from Scratch', lv: 'Beginner → Intermediate', c: '#2dd4bf', ready: true,
     d: 'Build a question-answering system over a company handbook with no framework: chunking, embeddings, cosine search, prompt assembly, citations, and measuring retrieval.',
     covers: 'chunking · embeddings · cosine top-k · prompt building · citations · recall@k / MRR · "I don’t know"' },
-  { id: 'production-rag', kind: 'Retrieval', t: 'Production RAG over Company Docs', lv: 'Advanced', c: '#34d399', ready: false,
+  { id: 'production-rag', kind: 'Retrieval', t: 'Production RAG over Company Docs', lv: 'Advanced', c: '#34d399', ready: true,
     d: 'Take RAG to 2 million documents and 5,000 employees: ingestion pipeline, hybrid search, re-ranking, permissions, freshness, caching, evals and cost.',
     covers: 'ingestion · BM25 + vectors + RRF · re-ranking · ACL filters · incremental indexing · semantic cache · evals · cost' },
   { id: 'agent-from-scratch', kind: 'Agents', t: 'A Tool-using Agent from Scratch', lv: 'Intermediate', c: '#fb923c', ready: true,
