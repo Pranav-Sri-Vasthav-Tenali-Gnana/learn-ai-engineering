@@ -7,7 +7,7 @@ export const GROUPS = [
   ['Models & Safety', 'MODELS & SAFETY · FINE-TUNING AND GUARDRAILS'],
 ];
 export const PROJECTS = [
-  { id: 'rag-from-scratch', kind: 'Retrieval', t: 'RAG from Scratch', lv: 'Beginner → Intermediate', c: '#2dd4bf', ready: false,
+  { id: 'rag-from-scratch', kind: 'Retrieval', t: 'RAG from Scratch', lv: 'Beginner → Intermediate', c: '#2dd4bf', ready: true,
     d: 'Build a question-answering system over a company handbook with no framework: chunking, embeddings, cosine search, prompt assembly, citations, and measuring retrieval.',
     covers: 'chunking · embeddings · cosine top-k · prompt building · citations · recall@k / MRR · "I don’t know"' },
   { id: 'production-rag', kind: 'Retrieval', t: 'Production RAG over Company Docs', lv: 'Advanced', c: '#34d399', ready: false,
