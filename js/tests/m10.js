@@ -212,18 +212,18 @@ print(answer([]))`, ['no relevant information', '[]', 'None', 'IndexError'], 0, 
   ['t', 'How do you test a RAG system for permission leaks?', 'Write leak tests: for each restricted document, a user without access asks a question only that document answers; the expected result is “no relevant information”. Run them in the must-pass suite on every change to retrieval, caching or ingestion. In the case study, 37 of 400 leaked before fixes (11 via cache) and all passed after, without lowering recall for permitted documents.'],
   ['t', 'Why must the user’s identity never come from the prompt?', 'Anything the user can type, they can forge: “I’m in HR” or a fake tenant id. Groups, tenant and user id must come from authentication (the identity provider and session token) and be applied in code. The model should never be asked to decide who the user is.'],
   ['t', 'When is permission-aware retrieval unnecessary?', 'When every document is public (a public help centre, published docs) or the corpus belongs to one user (their own notes): ACL machinery adds cost without protection. If multiple customers share the system, tenant isolation is still required. The principle: the bot should never know more than the user asking it.'],
-  ['c', 'Pre-filtered top-k retrieval', 'Write `retrieve(chunks, query_vec, user_groups, k)`. Each chunk is `{"id", "vec", "acl"}` (acl is a list of group ids; `"*"` means everyone). Consider only chunks whose ACL contains `"*"` or overlaps `user_groups`, score each by dot product with `query_vec`, and return the ids of the top `k` by score (ties broken by id ascending).', `def retrieve(chunks, query_vec, user_groups, k):
+  ['c', 'Pre-filtered top-k retrieval', 'Write `retrieve(chunks, query_vec, user_groups, k)`. Each chunk is `{"id", "vec", "acl"}` (acl is a list of group ids; `"all"` means everyone). Consider only chunks whose ACL contains `"all"` or overlaps `user_groups`, score each by dot product with `query_vec`, and return the ids of the top `k` by score (ties broken by id ascending).', `def retrieve(chunks, query_vec, user_groups, k):
     ranked = sorted(chunks, key=lambda c: -sum(a * b for a, b in zip(c["vec"], query_vec)))
     return [c["id"] for c in ranked[:k]]`, `C = [{"id": "hr1", "vec": [1, 0], "acl": ["hr"]},
      {"id": "hr2", "vec": [0.9, 0.1], "acl": ["hr"]},
-     {"id": "faq", "vec": [0.5, 0.5], "acl": ["*"]},
+     {"id": "faq", "vec": [0.5, 0.5], "acl": ["all"]},
      {"id": "sales", "vec": [0.2, 0.8], "acl": ["sales", "execs"]}]
 assert retrieve(C, [1, 0], ["sales"], 2) == ["faq", "sales"]
 assert retrieve(C, [1, 0], ["hr"], 2) == ["hr1", "hr2"]
 assert retrieve(C, [1, 0], [], 5) == ["faq"]
 assert retrieve(C, [0, 1], ["execs", "hr"], 1) == ["sales"]`, `def retrieve(chunks, query_vec, user_groups, k):
     groups = set(user_groups)
-    allowed = [c for c in chunks if "*" in c["acl"] or groups & set(c["acl"])]
+    allowed = [c for c in chunks if "all" in c["acl"] or groups & set(c["acl"])]
     def score(c):
         return sum(a * b for a, b in zip(c["vec"], query_vec))
     allowed.sort(key=lambda c: (-score(c), c["id"]))

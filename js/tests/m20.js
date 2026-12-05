@@ -12,7 +12,7 @@ export default {
   ['m', 'What is a run?', ['A deployment', 'One execution of an assistant on a thread', 'A cron schedule', 'A dataset'], 1, 'Graph = code, assistant = code + config, thread = state, run = execution.'],
   ['m', 'Why use `client.runs.create(...)` for a 10-minute research job?', ['It is faster', 'It starts a background run and returns at once, so no HTTP connection is held open', 'It skips checkpoints', 'It is cheaper'], 1, 'Join, stream or use a webhook later.'],
   ['m', 'How do you get notified when a background run finishes?', ['Poll every second', 'Pass a `webhook` URL that the server calls on completion', 'Read the logs', 'You can’t'], 1, 'Webhooks fit runs of minutes or hours.'],
-  ['m', 'How do you schedule a daily digest at 08:00?', ['A sleep loop', '`client.crons.create(assistant_id, schedule="0 8 * * *", input=...)`', 'A webhook', 'A thread TTL'], 1, 'Crons schedule runs.'],
+  ['m', 'How do you schedule a daily digest at 08:00?', ['A sleep loop', '`client.crons.create(assistant_id, schedule=..., input=...)` with a daily 08:00 cron expression', 'A webhook', 'A thread TTL'], 1, 'Crons schedule runs.'],
   ['m', 'Which setting decides what happens when a second message arrives mid-run?', ['recursion_limit', '`multitask_strategy`', 'stream_mode', 'ttl'], 1, 'reject, enqueue, interrupt or rollback.'],
   ['m', 'What does the `enqueue` strategy do?', ['Drops the new message', 'Runs the new message after the current run finishes', 'Cancels the current run', 'Runs both at once'], 1, 'Common in chat apps.'],
   ['m', 'What does `interrupt` do?', ['Rejects the new run', 'Stops the current run, keeping its progress, and starts the new one', 'Deletes the thread', 'Pauses for approval'], 1, 'Progress so far is kept.'],
