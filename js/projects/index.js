@@ -22,7 +22,7 @@ export const PROJECTS = [
   { id: 'llm-gateway', kind: 'Platform', t: 'An LLM Gateway', lv: 'Advanced', c: '#60a5fa', ready: true,
     d: 'One front door for every model call in a company: routing by difficulty, fallbacks, rate limits and token budgets, semantic caching, streaming and cost tracking.',
     covers: 'model routing · fallbacks · circuit breakers · token buckets · semantic cache · streaming · cost attribution' },
-  { id: 'eval-pipeline', kind: 'Platform', t: 'An Evaluation & Observability Pipeline', lv: 'Advanced', c: '#a78bfa', ready: false,
+  { id: 'eval-pipeline', kind: 'Platform', t: 'An Evaluation & Observability Pipeline', lv: 'Advanced', c: '#a78bfa', ready: true,
     d: 'Prove a change made things better: golden datasets, retrieval and answer metrics, LLM-as-judge with calibration, a CI regression gate, tracing and online monitoring.',
     covers: 'golden sets · recall/MRR/nDCG · faithfulness · LLM-as-judge · CI gates · tracing · drift and online evals' },
   { id: 'fine-tuning-pipeline', kind: 'Models & Safety', t: 'A Fine-tuning Pipeline', lv: 'Advanced', c: '#facc15', ready: false,
