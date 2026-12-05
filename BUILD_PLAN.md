@@ -78,3 +78,16 @@ A **Projects** tab (`#/projects[/<id>/<step>]`) with 8 long, hands-on builds, po
 **Verify:** `node tools/checkprojects.mjs <id> --py <scratch dir>` → 0 problems, then run every exported `.py`; browser (preview `learn-ai-engineering`, `http://localhost:5179/dev.html#/projects/<id>/1`): `JSON.stringify(await (await import('/tools/walkprojects.js?'+Date.now())).walk('<id>'))` → no problems, no errors; try one task of each kind by hand, including running a code task.
 
 **Status:** [x] rag-from-scratch [x] production-rag [x] agent-from-scratch [x] multi-agent-workflow [x] llm-gateway [x] eval-pipeline [x] fine-tuning-pipeline [x] guardrails-layer
+
+## Test Yourself (Phase 3, started 2026-12-05)
+Ported from Dunder (learn-python) at the same depth: a **Test yourself** tab (`#/test`, `#/test/<lessonId>`), engine `js/test.js`, banks `js/tests/<module id>.js` (one file per module; `export default { '<lessonId>': [questions…] }`). **45 questions per lesson: 20 `m` + 12 `o` + 10 `t` + 3 `c`** (≈6,700 in total).
+- `['m', question, [options], answerIndex, explanation]` multiple choice (4 options, one clearly right, plausible distractors; the explanation says why).
+- `['o', code, [options], answerIndex, explanation]` predict the output: a short, real, standard-library Python snippet about the lesson's idea (cosine scores, token counts, chunk boundaries, cost maths, retry timing, a reducer merging state…). The marked option must be exactly what it prints; if it raises, the option is what it printed and then the last traceback line (`ZeroDivisionError: division by zero`). No randomness, no dict/set ordering surprises, no network.
+- `['t', question, modelAnswer]` theory, interview style ("explain / compare / when would you…"); model answer ≥ 2–4 sentences (≥ 60 characters, `\n` between paragraphs).
+- `['c', title, goal, starterCode, hiddenTests, solution]` a coding task graded in the browser: the starter fails the tests, the solution passes; standard library only; scripted `FakeLLM` or toy embeddings where a model is needed.
+- Original, accurate, interview-relevant; cover the whole lesson, not just its first steps; vary difficulty. JS strings: watch apostrophes inside single-quoted strings (use ’ or double quotes) and never `${` in code.
+
+**Verify each module:** `node tools/checktests.mjs <module id>` → 0 problems; `node tools/verifytests.mjs <module id>` → 0 problems (runs every `o` and `c` with local Python); then open `http://localhost:5179/dev.html#/test/<lessonId>` (preview `learn-ai-engineering`), answer a few questions and run one coding task.
+**Publish per module:** stage only `js/tests/<module id>.js` (+ your Status tick), commit with the Co-Authored-By line, push (`git pull --rebase` on rejection). Never commit `js/gate.json`.
+
+**Status:** [ ] m01 [ ] m02 [ ] m25 [ ] m27 [ ] m03 [ ] m13 [ ] m04 [ ] m05 [ ] m06 [ ] m28 [ ] m07 [ ] m14 [ ] m15 [ ] m16 [ ] m17 [ ] m18 [ ] m19 [ ] m20 [ ] m29 [ ] m08 [ ] m30 [ ] m09 [ ] m10 [ ] m31 [ ] m26 [ ] m11 [ ] m21 [ ] m12 [ ] m22 [ ] m23 [ ] m24
