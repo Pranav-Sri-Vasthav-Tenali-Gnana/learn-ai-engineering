@@ -28,7 +28,7 @@ export const PROJECTS = [
   { id: 'fine-tuning-pipeline', kind: 'Models & Safety', t: 'A Fine-tuning Pipeline', lv: 'Advanced', c: '#facc15', ready: false,
     d: 'Decide whether to fine-tune, then do it properly: data collection and cleaning, splits, LoRA settings, distillation, benchmarking against the base model, and safe rollout.',
     covers: 'prompt vs RAG vs fine-tune · data prep · LoRA · distillation · benchmarks · VRAM · canary and rollback' },
-  { id: 'guardrails-layer', kind: 'Models & Safety', t: 'A Guardrails & Security Layer', lv: 'Advanced', c: '#e879f9', ready: false,
+  { id: 'guardrails-layer', kind: 'Models & Safety', t: 'A Guardrails & Security Layer', lv: 'Advanced', c: '#e879f9', ready: true,
     d: 'Wrap an assistant in defences: input checks, prompt-injection detection, PII redaction, permission-aware tools, output filtering, and an attack suite that proves it works.',
     covers: 'prompt injection · PII redaction · tool permissions · output filters · jailbreaks · red-team suite · monitoring' },
 ];
