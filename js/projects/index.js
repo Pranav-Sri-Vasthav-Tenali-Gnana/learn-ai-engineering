@@ -16,7 +16,7 @@ export const PROJECTS = [
   { id: 'agent-from-scratch', kind: 'Agents', t: 'A Tool-using Agent from Scratch', lv: 'Intermediate', c: '#fb923c', ready: true,
     d: 'Write the agent loop yourself: tool schemas, parsing and validating model output, running tools, retries, step and cost budgets, memory, and MCP.',
     covers: 'tool calling · agent loop · JSON validation · retries · budgets · memory · MCP · tracing' },
-  { id: 'multi-agent-workflow', kind: 'Agents', t: 'A Multi-agent Research Workflow', lv: 'Advanced', c: '#f97316', ready: false,
+  { id: 'multi-agent-workflow', kind: 'Agents', t: 'A Multi-agent Research Workflow', lv: 'Advanced', c: '#f97316', ready: true,
     d: 'Build a LangGraph-style state graph for a research assistant: state and reducers, routing, parallel workers, checkpoints, human approval and handoffs.',
     covers: 'state graphs · reducers · conditional edges · fan-out/fan-in · checkpoints · human-in-the-loop · supervisor vs swarm' },
   { id: 'llm-gateway', kind: 'Platform', t: 'An LLM Gateway', lv: 'Advanced', c: '#60a5fa', ready: true,
